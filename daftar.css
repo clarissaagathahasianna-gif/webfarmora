@@ -1,0 +1,379 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Proza Libre', sans-serif;
+}
+
+body {
+  background-color: #264626;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.wrapper {
+  width: 90%;
+  max-width: 1300px;
+}
+
+.card-container {
+  display: flex;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  position: relative;
+}
+.left-side {
+  position: relative;
+  width: 50%;
+  overflow: hidden;
+}
+
+.left-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+
+.text-overlay h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.text-overlay h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffd966;
+}
+
+/* 🌿 Email di bawah banget seperti copyright */
+.bottom-email {
+  position: absolute;
+  bottom: 10px; /* jarak kecil dari bawah */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  opacity: 0.9;
+}
+
+/* 🌿 Email di bawah banget seperti copyright */
+.bottom-email {
+  position: absolute;
+  bottom: 10px; /* jarak kecil dari bawah */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  opacity: 0.9;
+}
+
+
+.text-overlay h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffd966; /* kuning biar tetap sama kaya sebelumnya */
+  margin-bottom: 6px;
+}
+
+/* tambahan baru */
+.contact-email {
+  font-size: 14px;
+  font-weight: 400;
+  color: #fff;
+  margin-top: 6px; /* jarak kecil biar gak nempel */
+  letter-spacing: 0.5px;
+}
+
+
+
+/* teks overlay di atas gambar */
+.text-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  color: #fff;
+  text-align: left;
+}
+
+.text-overlay h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.text-overlay h1 {
+  font-size: 1.8rem;
+  color: #ffce67;
+  font-weight: 700;
+}
+
+/* sisi form kanan */
+.form-side {
+  flex: 1;
+  background-color: #FFF8E1;
+  border-top-left-radius: 40px;
+  border-bottom-left-radius: 40px;
+  margin-left: -40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+.form-content {
+  width: 100%;
+  max-width: 350px;
+}
+
+.form-content h2 {
+  text-align: center;
+  color: #003700;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* input group */
+.input-group {
+  display: flex;
+  align-items: center; /* 🔹 Biar ikon dan text input sejajar tengah vertikal */
+  background-color: #e8f3e5;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+}
+
+.input-group .icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  object-fit: contain;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.95rem;
+  color: #003700; 
+}
+
+.input-group input::placeholder {
+  color: #003700;          /* warna hijau tua */
+  font-weight: 500;        /* medium weight */
+  opacity: 1;  
+  font-weight: 500;             /* biar warnanya solid, bukan transparan */
+}
+/* tombol */
+.btn {
+  width: 100%;
+  background-color: #3b5f2f;
+  color: #fff;
+  padding: 10px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #315427;
+}
+
+/* checkbox & lupa password */
+.agreement {
+  display: flex;
+  justify-content: space-between; /* 🔹 Supaya checkbox di kiri, lupa password di kanan */
+  align-items: center;
+  font-size: 13px;
+  color: #355e3b;
+  margin-bottom: 20px;
+}
+
+
+.agreement input {
+  margin-right: 5px;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #3577E5;
+  margin-top: 5px;
+}
+
+.form-options a {
+  text-decoration: none;
+  color: #3577E5;
+  font-weight: 500;
+}
+
+.form-options a:hover {
+  text-decoration: underline;
+}
+
+/* pembatas */
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  font-weight: 600;
+  color: #264626;
+}
+
+/* login sosial */
+.social-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.social-login button {
+  border: none;
+  background: #fff;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.social-login button img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+
+/* teks bawah */
+.signup {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #003700;
+  font-weight: 500;
+}
+
+.signup a {
+  color: #3577E5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup a:hover {
+  text-decoration: underline;
+}
+
+/* 🔽 Gaya untuk dropdown agar seragam dengan input lainnya */
+.input-group-dropdown {
+  display: flex;
+  align-items: center; /* 🔹 Biar ikon dan text input sejajar tengah vertikal */
+  background-color: #e8f3e5;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+}
+
+.input-group-dropdown .icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  object-fit: contain;
+}
+
+/* Gaya dropdown-nya */
+.input-group-dropdown select {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.95rem;
+  color: #003700;
+  font-family: 'Proza Libre', sans-serif;
+  appearance: none; /* hilangkan panah default */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 25px; /* ruang untuk panah custom */
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23003700' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 18px;
+}
+
+/* Warna teks placeholder (option pertama) */
+.input-group-dropdown select:invalid {
+  color: #003700;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+/* Hover dan focus effect */
+.input-group-dropdown select:focus {
+  color: #003700;
+  font-weight: 600;
+}
+
+.form-container {
+  position: relative;
+}
+
+/* 🌟 Popup Pesan Registrasi */
+.alert-popup {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%; /* 🔸 Lebarkan kotak agar lebih proporsional */
+  max-width: 360px; /* biar nggak terlalu panjang di layar besar */
+  padding: 14px 22px;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Manuale', sans-serif;
+  font-size: 1rem;
+  line-height: 1.4; /* 🔸 Supaya dua barisnya punya jarak nyaman */
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeInOut 3s ease forwards;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  word-wrap: break-word; /* 🔸 biar teks panjang otomatis turun ke baris berikutnya */
+}
+
+.alert-popup.success {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+}
+.alert-popup.error {
+  background: linear-gradient(135deg, #c62828, #ef5350);
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -10%) scale(0.9); }
+  10%, 80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -5%) scale(0.95); }
+}

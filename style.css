@@ -1,0 +1,589 @@
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- GLOBAL STYLES & RESET --- */
+
+:root {
+    --primary-green: #38A169; /* Warna hijau utama */
+    --secondary-color: #4CAF50; /* Hijau untuk kategori/tag */
+    --text-dark: #333333;
+    --text-light: #6B7280;
+    --background-card: #ffffff;
+    --border-color: #E0E0E0;
+    --gap-cards: 20px; /* Jarak antar kartu */
+    --spacing-lg: 3rem;
+    --spacing-md: 1.5rem;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    background: linear-gradient(to bottom, #E9F5EA 0%, #FFFFFF 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+main {
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-green);
+}
+
+/* --- Hero & Search Area --- */
+
+.hero-bottom-image {
+    position: relative;
+    margin: var(--spacing-lg) auto;
+    max-width: 1000px;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: var(--spacing-md) 0;
+    text-align: center;
+}
+
+.hero-bottom-image p {
+    position: absolute;
+    top: 60%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    z-index: 2;
+}
+
+
+.image-scroll-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.image-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.image-scroll-container img {
+    width: 100%;
+    max-width: 1000px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    flex-shrink: 0;
+    margin-right: var(--spacing-sm);
+}
+
+.scroll-btn {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: background 0.3s ease;
+}
+
+.scroll-btn.prev { left: -15px; }
+.scroll-btn.next { right: -15px; }
+
+/* --- Search and Filter Area --- */
+.search-container {
+    width: 100%; 
+    max-width: 1280px;
+    margin: 25px auto 0 auto; 
+    padding: 0 15px;
+}
+
+.search-filter-integrated {
+    display: flex; 
+    align-items: center;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    height: 50px; 
+    overflow: hidden;
+}
+
+.search-box-integrated {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; 
+    padding: 0 15px;
+    height: 100%;
+}
+
+.search-box-integrated input[type="text"] {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    font-size: 16px;
+    background-color: transparent;
+    color: var(--text-light);
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* --- Layout Utama (Main Content) - KOLOM KIRI & KANAN --- */
+
+.container {
+    /* Sesuai permintaan: Max-width 1450px dan margin 60px auto */
+    max-width: 1450px; 
+    margin: 60px auto;
+    padding: 0 20px; 
+    display: flex; 
+    gap: 30px; 
+}
+
+/* 1. LEFT SECTION (Kolom Artikel) */
+.left-section {
+    flex: 3; 
+    /* **PENTING: Hapus padding agar konten rata kiri** */
+    padding: 0; 
+}
+
+/* 2. RIGHT SECTION (Kolom Terpopuler) */
+.right-section {
+    flex: 1; 
+    min-width: 320px; 
+    background-color: #FFF8E1;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    /* Padding untuk konten di dalam sidebar Terpopuler */
+    padding: 20px; 
+}
+
+/* --- Styling Bagian Kiri (Rekomendasi & Perawatan) --- */
+
+.artikel-section {
+    margin-bottom: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; 
+    margin-bottom: 15px;
+    /* **PENTING: Hapus padding agar header rata kiri** */
+    padding: 0; 
+}
+
+.section-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.selengkapnya {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Container Gulir Horizontal */
+.scroll-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden; 
+}
+
+.card-container {
+    display: flex;
+    /* **PENTING: GAP antar kartu** */
+    gap: var(--gap-cards); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 10px 0;
+    cursor: pointer;
+    /* **PENTING: Hapus margin horizontal agar kartu dimulai dari tepi kiri** */
+    margin: 0; 
+}
+.card-container .card:hover {
+    /* Mengangkat card sedikit ke atas (efek 3D) */
+    transform: translateY(-5px); 
+    
+    /* Bayangan lebih kuat untuk menekankan efek terangkat */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15); 
+}
+
+/* Kartu Artikel */
+.card-container .card {
+    /* **Perhitungan 3 kartu + GAP** */
+    flex-basis: calc((100% - (2 * var(--gap-cards))) / 3); 
+    flex-shrink: 0; 
+    background-color: #FFF8E1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+    position: relative;
+}
+.card-link {
+    /* **PENTING:** Taruh di DALAM <div class="card"> */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%; /* Ambil lebar penuh div.card */
+    height: 100%; /* Ambil tinggi penuh div.card */
+    z-index: 1; /* Pastikan anchor berada di atas konten lain, tetapi di bawah elemen interaktif (opsional) */
+    text-decoration: none;
+    
+    /* Gunakan display block agar bekerja penuh */
+    display: block; 
+}
+
+/* Pastikan elemen di dalam card (seperti judul, info) tidak terpengaruh oleh tautan */
+.card-link * {
+    color: inherit; /* Pastikan warna teks mewarisi dari parent */
+}
+
+.card-container .card img {
+    width: 100%;
+    height: 140px; 
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 15px 5px;
+    line-height: 1.3;
+}
+
+.kategori {
+    /* Aturan tampilan visual */
+    display: inline-block;
+    background-color: #6AC443; /* Hijau cerah */
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 500;
+    
+    /* Padding dan Bentuk */
+    padding: 2px 6px; 
+    border-radius: 4px;
+    
+    /* Aturan interaksi */
+    cursor: pointer;
+    text-decoration: none; /* Menghilangkan garis bawah pada tautan */
+    
+    /* Aturan pergerakan */
+    transition: all 0.2s ease-out; 
+}
+
+/* --- Aturan Tags Kategori HOVER (Interaktif) --- */
+.kategori:hover {
+    transform: scale(1.05); /* Sedikit membesar saat di-hover */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Menambahkan bayangan */
+    opacity: 0.95;
+}
+
+/* --- Memastikan Margin Tags tetap konsisten di dalam Card --- */
+/* (Hanya jika Anda menggunakan class ini di file indeks atau detail artikel) */
+.card .kategori, .related-card-container .card .kategori {
+    margin: 0 10px 5px 10px;
+}
+
+.tanggal {
+    font-size: 11px;
+    color: var(--text-light);
+    padding: 0 15px;
+    margin-bottom: 8px;
+}
+
+.card .info {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 15px;
+}
+
+.card .info div {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-light);
+    gap: 3px;
+}
+
+.card .info img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+/* Tombol Gulir */
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.scroll-btn img {
+    width: 15px;
+    height: 15px;
+}
+
+.scroll-btn.left {
+    left: 0; 
+}
+
+.scroll-btn.right {
+    right: 0; 
+}
+
+/* --- Styling Bagian Kanan (Terpopuler) --- */
+
+.right-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    /* Padding sudah diatasi oleh .right-section padding */
+    padding: 0 0 15px 0; 
+    border-bottom: 1px solid var(--border-color); 
+    margin: 0;
+}
+
+.popular-card {
+    /* Padding sudah diatasi oleh .right-section padding */
+    padding: 20px 0 0 0; 
+}
+
+.popular-item {
+    display: flex;
+    padding: 15px 0;
+    position: relative;
+    align-items: flex-start;
+}
+
+.popular-card hr {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    margin: 0;
+}
+
+.popular-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.pop-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-left: 25px; 
+    flex-grow: 1;
+}
+
+.pop-content h3 {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 3px;
+    line-height: 1.3;
+}
+
+.pop-content p {
+    display: none; 
+}
+
+.pop-content .info {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.pop-content .info div {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.pop-content .info img {
+    width: 12px;
+    height: 12px;
+    margin-right: 3px;
+    filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(50%);
+    object-fit: contain;
+}
+
+.rank {
+    position: absolute;
+    left: 0;
+    top: 15px; 
+    font-size: 20px;
+    font-style: italic; 
+    font-weight: 700;
+    color: var(--text-dark); 
+}
+
+
+/* --- CATEGORY ICON NAVIGATION STYLING (FINAL & KOREKSI PINDAH GARIS) --- */
+
+
+/* --- CATEGORY ICON NAVIGATION STYLING (FINAL KODE BERSIH) --- */
+
+/* --- CATEGORY ICON NAVIGATION STYLING (KOREKSI LOGIKA PINDAH GARIS) --- */
+
+.category-icon-nav {
+    display: flex;
+    justify-content: center;
+    gap: 100px; 
+    overflow-x: auto; 
+    padding: 20px 0 0 0; 
+    border-bottom: none; 
+    margin-bottom: 20px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.category-icon-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.category-icon-link {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    padding-bottom: 10px; 
+    position: relative; 
+    cursor: pointer;
+    flex-shrink: 0; 
+    transition: color 0.2s ease;
+}
+
+.category-icon-link img {
+    width: 20px; 
+    height: 20px;
+    margin-right: 5px; 
+    margin-bottom: 0; 
+}
+
+/* ------------------------------------------------------------- */
+/* --- LOGIKA GARIS BAWAH HIJAU (MOVING UNDERLINE) - FINAL STABIL --- */
+/* ------------------------------------------------------------- */
+
+/* 1. Aturan Dasar Garis Bawah (Definisi & Sembunyi Default) */
+.category-icon-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0; 
+    left: 50%;
+    width: 60%; 
+    height: 3px; 
+    background-color: var(--primary-green); 
+    border-radius: 2px; 
+    
+    /* Sembunyikan garis (scaleX: 0) dan tambahkan transisi */
+    transform: translateX(-50%) scaleX(0); 
+    transition: transform 0.3s ease-out; 
+}
+
+/* 2. Style AKTIF Default (Garis Muncul PERMANEN) */
+.category-icon-link.active {
+    color: var(--primary-green); 
+}
+
+.category-icon-link.active::after {
+    /* Garis Aktif MUNCUL PERMANEN */
+    transform: translateX(-50%) scaleX(1); 
+}
+
+/* 3. Style HOVER: Teks Hijau */
+.category-icon-link:hover {
+    color: var(--primary-green);
+}
+
+/* 4. LOGIKA PINDAH GARIS (KUNCI PENIMPAAN YANG STABIL) */
+
+/* KUNCI 1: Garis aktif (yang permanen) HARUS DIHILANGKAN saat mouse di atas elemen lain */
+.category-icon-link.active:not(:hover)::after {
+    /* Aturan ini menimpa garis aktif saat elemen aktif TIDAK di-hover,
+       membuatnya menghilang agar hanya garis hover yang terlihat */
+    transform: translateX(-50%) scaleX(0); 
+}
+
+/* KUNCI 2: Tampilkan garis pada elemen yang di-HOVER (menimpa semua status lain) */
+.category-icon-link:hover::after {
+    /* Garis pindah ke posisi kursor */
+    transform: translateX(-50%) scaleX(1); 
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 5px;
+    /* PENTING: Lebar pagination harus sama dengan post-card-container */
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+.page-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    text-decoration: none;
+    color: var(--text-light); 
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.page-link:hover {
+    background-color: #E8F5E9; 
+    color: var(--primary-green);
+}
+
+.page-link.active {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}

@@ -1,0 +1,430 @@
+/* =========================================
+   WARNA UTAMA DAN VARIABEL UKURAN
+   ========================================= */
+:root {
+  --color-primary: #386641; 
+  --color-secondary: #A7C957; 
+  --color-background-pale-green: #EAF3E9; 
+  --color-text: #2c4a30; 
+  --color-card-bg: #FFFFFF; 
+
+  --card-width: 841px; 
+  --card-half-width: 420.5px; 
+  --leaf-width: 380px; 
+  --leaf-half-width: 190px; 
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Proza Libre', sans-serif;
+  background-color: var(--color-background-pale-green);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* CONTAINER UTAMA */
+#content-farmorera {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px 50px;
+  position: relative;
+}
+
+/* JUDUL UTAMA */
+.main-title {
+  text-align: center;
+  padding: 50px 0 30px;
+  font-size: 3em;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* APA ITU FARMORERA */
+#apa-itu-farmorera {
+  padding: 20px 0;
+}
+
+.content-wrapper {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+  margin-bottom: 40px;
+}
+
+.text-description-box {
+  flex: 3;
+  z-index: 10;
+  padding: 20px 0;
+}
+
+.text-description-box h2 {
+  font-size: 2em;
+  color: var(--color-primary);
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+
+.illustration-box {
+  flex: 1;
+  text-align: center;
+  padding: 20px 0;
+  min-width: 300px;
+}
+
+.main-illustration {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* VISI MISI */
+.visi-misi-container-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto;
+}
+
+.visi-misi-section {
+  width: var(--card-width);
+  height: 549px;
+  border-radius: 15px;
+  background-color: #FFF8E1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.visi-card {
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+}
+
+/* TEKS VISI MISI */
+.visi-card h3, .misi-card h3 {
+  font-size: 1.6em;
+  font-weight: 800; /* ExtraBold */
+  color: var(--color-primary);
+  margin-bottom: 15px;
+}
+
+.visi-card p {
+  font-weight: 600; /* Bold */
+  font-style: normal; /* Tidak miring */
+  font-size: 1.2em;
+  color: var(--color-text);
+}
+
+.misi-card ul {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.misi-list {
+  list-style: none;
+  padding: 0;
+}
+
+.misi-list li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 8px 0;
+  font-weight: 600; /* Bold */
+  color: var(--color-text);
+}
+
+.misi-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* DEKORASI DAUN */
+.visi-deco-leaf {
+  position: absolute;
+  width: var(--leaf-width);
+  height: 500px;
+  object-fit: contain;
+  z-index: 5;
+}
+
+.leaf-left {
+  top: 50%;
+  right: 21%;
+  transform: translate(calc(-1 * var(--card-half-width)), -50%) translateX(-100%);
+}
+
+.leaf-right {
+  top: 50%;
+  left: 50%;
+  transform: translate(var(--card-half-width), -50%) translateX(0);
+}
+
+/* FITUR UTAMA */
+.section-subtitle {
+  text-align: center;
+  padding: 50px 0 30px;
+  font-size: 3em;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+#fitur-utama {
+  padding: 20px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-row {
+  display: flex;
+  align-items: center;
+  padding: 60px 40px;
+  gap: 40px;
+}
+
+.feature-row.reverse-row {
+  flex-direction: row-reverse;
+}
+
+.feature-content {
+  flex: 1;
+  max-width: 60%;
+  padding: 0 20px;
+}
+
+.feature-illustration {
+  flex: 1;
+  text-align: center;
+}
+
+.feature-img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: contain;
+}
+
+.feature-content h3 {
+  font-weight: 800;
+  font-size: 2em;
+  background: linear-gradient(90deg, #3A653C 0%, #8FB776 50%, #34A853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.feature-content p {
+  font-size: 1.1em;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+
+.feature-divider {
+  border: none;
+  height: 2px;
+  background-color: #ccc;
+  margin: 3px 0;
+  width: 100%;
+}
+.cta-button {
+  display: inline-flex; /* agar gambar dan teks sejajar */
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* jarak antara icon dan teks */
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+.btn-icon {
+  width: 18px;    /* sesuaikan ukuran ikon */
+  height: 18px;
+  object-fit: contain;
+}
+.primary-btn {
+    background-color: #3A653C;
+    color: #FFFFFF;
+    border: 2px solid var(--primary-green);
+}
+
+.primary-btn:hover {
+    background-color: #58995B;
+}
+
+.secondary-btn {
+    background-color: #3A653C;
+    color: var(--white);
+    border: 2px solid var(--primary-green);
+}
+
+.secondary-btn:hover {
+    background-color: #58995B;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  #content-farmorera {
+    max-width: 100%;
+    padding: 0 20px 50px;
+  }
+
+  .content-wrapper {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+/* === Judul Fitur Utama dengan Gradasi === */
+#fitur-utama h3 {
+  background: linear-gradient(90deg, #3A653C 0%, #8FB776 50%, #34A853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+  .illustration-box {
+    order: -1;
+  }
+
+  .visi-deco-leaf {
+    display: none;
+  }
+
+  .visi-misi-section {
+    width: 100%;
+    height: auto;
+    padding: 30px 20px;
+  }
+
+  .feature-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .feature-row.reverse-row {
+    flex-direction: column;
+  }
+
+  .feature-content {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+
+/* Wrapper isi konten */
+.content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  width: 100%;
+  gap: 40px;
+}
+
+/* Box teks */
+.text-description-box {
+  flex: 1 1 480px;
+}
+.illustration-box {
+  flex: 1;
+  text-align: right; /* ubah dari center ke right */
+  padding: 20px 0;
+  min-width: 300px;
+  position: relative;
+  right: -130px; /
+}
+
+.main-illustration {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  display: inline-block; /* ubah dari block ke inline-block */
+  margin-right: 0; /* pastikan tidak ada margin tambahan */
+  animation: float 4s ease-in-out infinite; /* opsional animasi halus */
+}
+
+
+/* Judul dengan gradasi hijau */
+.gradient-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #3A653C 0%, #8FB776 50%, #34A853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+}
+
+/* Paragraf */
+.gradient-paragraph {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #3a3a3a;
+  text-align: justify;
+}
+
+/* Gradasi khusus untuk teks “Farmora” */
+.gradient-text {
+  background: linear-gradient(90deg, #2b8a3e, #38b000, #70e000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Highlight warna untuk kata-kata tertentu */
+.highlight-green {
+  color: #3A653C;
+  font-weight: 600;
+}
+
+.highlight-lightgreen {
+  color: #8FB776;
+  font-weight: 600;
+}
+
+.highlight-teal {
+  color:  #34A853;
+  font-weight: 600;
+}
+
+/* Box ilustrasi */
+
+
+/* Efek animasi ringan pada ilustrasi */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}

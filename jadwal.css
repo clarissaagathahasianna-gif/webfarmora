@@ -1,0 +1,666 @@
+/* ========== RESET DASAR UNTUK BODY DAN HTML ========== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Hindari scroll horizontal */
+  box-sizing: border-box;
+}
+
+/* Pastikan navbar dan footer full width */
+nav, footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mengimpor Font Proza Libre dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;700;800&display=swap');
+
+/* GLOBAL STYLES & RESET */
+:root {
+    --primary-green: #38A169; /* Warna hijau utama */
+    --light-green: #E8F5E9;   /* Background hijau muda */
+    --text-color: #333333;
+    --secondary-text-color: #6B7280;
+    --white: #ffffff;
+    --yellow-star: #FBBF24;
+    --border-color: #E5E7EB;
+    --spacing-lg: 3rem;
+    --spacing-md: 1.5rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.cta-button {
+  display: inline-flex; /* agar gambar dan teks sejajar */
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* jarak antara icon dan teks */
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn-icon {
+  width: 18px;    /* sesuaikan ukuran ikon */
+  height: 18px;
+  object-fit: contain;
+}
+
+.primary-btn {
+    background-color: #3A653C;
+    color: var(--white);
+    border: 2px solid var(--primary-green);
+}
+
+.primary-btn:hover {
+    background-color: #58995B;
+}
+
+.secondary-btn {
+    background-color: #3A653C;
+    color: var(--white);
+    border: 2px solid var(--primary-green);
+}
+
+.secondary-btn:hover {
+    background-color: #58995B;
+}
+
+/* Bagian hero */
+.hero-section {
+  text-align: left;
+  padding: 100px 20px;
+  background: none; /* hilangkan warna/card khusus */
+}
+
+.hero-section h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2f3e1f;
+   text-align: left; 
+}
+
+.hero-section p {
+  font-size: 18px;
+  color: #3c5130;
+  text-align: justify;
+}
+
+.hero-content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-text-content {
+    max-width: 50%;
+}
+
+.hero-text-content h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    font-family: 'Proza Libre', sans-serif;
+
+    /* WARNA GRADIENT */
+    background: linear-gradient(90deg, #2F4F2F 0%, #3FA34D 40%, #4CAF50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.parent-container {
+  position: relative;
+  z-index: 1;
+  overflow: visible !important;
+}
+
+.hero-text-content p {
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-lg);
+    color: rgb(30, 59, 30);
+    /* PROZA LIBRE BOLD (700) */
+    font-weight: 700; 
+     text-align: justify;
+}
+
+.hero-image {
+    max-width: 350px; 
+    margin-top: -50px;
+}
+
+.farmer-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-bottom-image {
+  position: relative;
+  margin: var(--spacing-lg) auto;
+  max-width: 1000px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: var(--spacing-md) 0;
+  text-align: center;
+}
+
+.hero-bottom-image p {
+  position: absolute;
+  top: 60%; /* dari sebelumnya 20% */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+  z-index: 2;
+}
+
+.banner {
+  position: relative;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.farmer-book-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.blog-title {
+    margin-top: var(--spacing-lg);
+    font-weight: 600;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.blog-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #FFF8E1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover;
+    display: block;
+}
+
+.blog-info {
+    padding: var(--spacing-md);
+}
+
+.blog-info p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  height: 150px;
+  object-fit: cover;
+}
+.card h3 {
+  margin: 10px 0 5px;
+  font-size: 1rem;
+}
+.card p {
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+/* --- Global --- */
+body {
+  font-family: 'Proza Libre', sans-serif;
+  background: linear-gradient(#E8F5E9, #FFFFFF);
+  margin: 0;
+  padding: 0;
+}
+
+.jadwal-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.jadwal-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2F4F2F;
+  margin-bottom: 20px;
+}
+
+
+.jadwal-card {
+  background-color: #FFFBEA;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 280px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+
+.jadwal-card:hover {
+  transform: translateY(-5px);
+}
+
+.jadwal-header {
+  background-color: #FFF5D9;
+  width: 100%;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.icon-header {
+  width: 20px;
+  height: 20px;
+}
+
+.jadwal-image {
+  width: 90%;
+  height: 120px;
+  border-radius: 8px;
+  margin-top: 10px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #EDEDED; /* fallback jika gambar gagal dimuat */
+  transition: transform 0.3s ease;
+}
+
+.jadwal-image:hover {
+  transform: scale(1.03);
+}
+
+.jadwal-body {
+  text-align: left;
+  width: 90%;
+  padding: 10px 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 180px;
+}
+
+.jadwal-body p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn img {
+  width: 14px;
+  height: 14px;
+}
+
+.btn.selesai {
+  background-color: #3A653C;
+}
+
+.btn.selesai:hover {
+  background-color: #58995B;
+}
+
+.btn.selesaikan {
+  background-color: #3A653C;
+}
+
+.btn.selesaikan:hover {
+  background-color: #58995B;
+}
+
+/* Setiap baris info (Aktivitas, Tanggal, Jam, Status) */
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px; /* tinggi seragam untuk tiap baris */
+}
+
+.icon-info {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.3;
+  word-wrap: break-word;
+}
+
+
+
+/* --- Style untuk icon pada jadwal yang harus diselesaikan --- */
+.jadwal-body .info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0;
+}
+
+.jadwal-body .icon-info {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.jadwal-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+
+.jadwal-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.jadwal-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* === SCROLL CONTAINER === */
+.scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: visible;
+  z-index: 1;
+}
+
+/* Container scroll bagian Jadwal Selesai */
+.jadwal-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+  scroll-behavior: smooth;
+  padding: 10px 32px;   /* ⬅️ Tambah padding kiri & kanan */
+  scrollbar-width: none;
+  z-index: 1;
+}
+
+.jadwal-container::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Tombol scroll */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background 0.3s ease;
+  z-index: 999999 !important; /* pastikan paling depan */
+}
+
+.scroll-btn:hover {
+  background: #e8f9e9;
+}
+
+.scroll-btn.prev {
+  left: -18px;
+}
+
+.scroll-btn.next {
+  right: -18px;
+}
+
+.grafik-section {
+  background-color: #f9fde8;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 950px;
+  margin: 40px auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  font-family: 'Proza Libre', sans-serif;
+}
+
+.grafik-title {
+  text-align: center;
+  color: #1f4e1f;
+  font-weight: 800;
+  margin-bottom: 8px; /* sedikit jarak sebelum 'Minggu ini' */
+  font-size: 28px;
+}
+
+.label-minggu {
+  font-weight: 700;
+  color: #1e4620;
+  font-size: 18px;
+  text-align: justify; /* biar sejajar tengah dengan judul */
+  margin-bottom: 20px; /* jarak ke grafik di bawahnya */
+}
+
+.grafik-container {
+  background-color: #fbfff2;
+  border-radius: 20px;
+  padding: 20px 40px;
+}
+
+.grafik-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.emoticon-column {
+  position: relative;
+  width: 60px;
+  height: 350px;
+}
+
+.emoticon-column img {
+  position: absolute;
+  left: 10px;
+  width: 38px;
+  height: 38px;
+  transition: transform 0.2s;
+}
+
+.emoticon-column img:hover {
+  transform: scale(1.1);
+}
+
+canvas {
+  width: 750px !important;
+  height: 350px !important;
+}
+
+
+.jadwal-body .btn.selesai {
+  margin-top: auto;
+  align-self: start; /* biar posisinya kiri (atau ganti center kalau mau di tengah) */
+}
+
+/* Tombol “Selesai” dan “Selesaikan” selalu nempel di bawah */
+.jadwal-body .btn.selesai,
+.jadwal-body .btn.selesaikan {
+  margin-top: auto;
+  align-self: flex-start; /* ganti start kalau mau rata kiri */
+}
+
+/* === Penyesuaian Gambar agar Sejajar dengan Teks === */
+.jadwal-image {
+  width: 90%;
+  margin: 12px auto 0 auto;
+  height: 140px;
+  background-color: #e6e6e6;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.jadwal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* === Penataan Body Card agar Rapi === */
+.jadwal-body {
+  padding: 12px 18px 20px 18px;
+  background-color: #FFFBEA;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.icon-info {
+  width: 18px;
+  height: 18px;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #1b3d1b;
+}
+
+/* === Status "Selesai" === */
+.info-item strong {
+  color: #2f4f2f;
+}
+
+.btn.selesaikan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #2f7033;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn.selesaikan img {
+  width: 14px;
+  height: 14px;
+}
+
+
+.jadwal-header {
+  background-color: #FFF5D9;
+  width: 100%;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;      /* Tengah vertikal */
+  justify-content: center;  /* 🔹 Tengah horizontal */
+  gap: 8px;
+  font-weight: 600;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.tanaman-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.nama-tanaman {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2f4f2f;
+  margin: 0;
+  font-family: "Proza Libre", sans-serif;
+}
+

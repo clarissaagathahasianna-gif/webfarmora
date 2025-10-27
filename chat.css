@@ -1,0 +1,743 @@
+/* Mengimpor Font Proza Libre */
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary-green: #38A169;
+    --light-green: #E8F5E9;
+    --dark-text: #333333;
+    --secondary-text: #6B7280;
+    --white: #ffffff;
+    --border-color: #E5E7EB;
+    --chat-bubble-green: #DCF8C6; 
+    --chat-bubble-white: #FFFFFF; 
+    --online-green: #4CAF50;
+    --sidebar-width: 320px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Proza Libre', sans-serif;
+}
+
+body {
+    background-color: #f7f7f7;
+    color: var(--dark-text);
+    min-height: 100vh;
+}
+
+main {
+    padding-top: 80px; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* ======================================= */
+/* ====== NAVBAR (Minimal Styling) ======= */
+/* ======================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: var(--white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    z-index: 100;
+}
+/* ... (Anda bisa tambahkan styling navbar lengkap Anda di sini) ... */
+
+
+/* ======================================= */
+/* ====== CHAT CONTAINER UTAMA =========== */
+/* ======================================= */
+
+.chat-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    height: 80vh; 
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.chat-wrapper {
+    display: flex;
+    height: 100%;
+}
+
+
+/* ======================================= */
+/* ====== KOLOM KIRI: SIDEBAR ============ */
+/* ======================================= */
+
+.chat-sidebar {
+    width: var(--sidebar-width);
+    border-right: 1px solid var(--border-color);
+    background-color: #FFF8E1;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-box {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box .fas {
+    color: var(--secondary-text);
+}
+
+.chat-list-scroll {
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+.chat-item:hover,
+.chat-item.active {
+    background-color: var(--light-green);
+}
+
+.chat-item.active .chat-info h3 {
+    color: #003700;
+    font-weight: 600;
+}
+
+.chat-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.chat-info {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.chat-info h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #003700;
+}
+
+.chat-info p {
+    font-size: 13px;
+    color: #003700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-time {
+    font-size: 12px;
+    color: #999;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+
+/* ======================================= */
+/* ====== KOLOM KANAN: CHAT AREA ========= */
+/* ======================================= */
+
+.chat-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+}
+
+/* --- Chat Header --- */
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #58995B;
+    position: relative; /* Untuk menempatkan dropdown */
+}
+
+.chat-header .chat-avatar {
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+}
+
+.chat-header .chat-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.chat-header .chat-info p {
+    font-size: 12px;
+    color: #003700;
+    margin-top: -3px;
+}
+
+.header-icons {
+    margin-left: auto;
+    color: #EAF6EB;
+    cursor: pointer;
+    display: flex;
+    gap: 15px; 
+}
+
+/* --- Styling Dropdown Opsi Header BARU --- */
+.options-dropdown {
+    position: absolute;
+    top: 60px; 
+    right: 20px; 
+    background-color: var(--white);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    z-index: 50;
+    min-width: 150px;
+    display: none; 
+}
+
+.options-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--dark-text);
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.options-dropdown a:hover {
+    background-color: #f0f0f0;
+}
+
+
+/* --- Message Body --- */
+.message-body {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #EFEFEF; 
+}
+
+/* Styling Pembatas Tanggal BARU */
+.date-divider {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.date-divider span {
+    display: inline-block;
+    background-color: rgba(61, 112, 184, 0.6);
+    color: #FFFFFF;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 15px;
+    align-items: flex-end;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.message-content {
+    max-width: 60%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    background-color: #78E378;
+}
+
+.message-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.timestamp {
+    font-size: 10px;
+    color: #888;
+    margin-top: 5px;
+    display: block;
+    text-align: right;
+    line-height: 1;
+}
+
+/* Styling Pesan Masuk (Incoming) */
+.message.incoming {
+    justify-content: flex-start;
+}
+
+.message.incoming .message-content {
+    background-color: #FFF8E1;
+    border-bottom-left-radius: 2px;
+}
+
+/* Styling Pesan Keluar (Outgoing) */
+.message.outgoing {
+    justify-content: flex-end;
+}
+
+.message.outgoing .message-content {
+    background-color: #78E378;
+    color: var(--dark-text);
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+
+.message.outgoing .message-avatar {
+    display: none;
+}
+
+.message.outgoing .timestamp {
+    margin-right: 5px;
+    display: inline;
+}
+
+.message.outgoing .fa-check-double {
+    font-size: 10px;
+    color: #4FB33D;
+}
+
+
+/* --- Chat Footer --- */
+.chat-footer {
+    padding: 10px 20px 15px 20px;
+    border-top: 1px solid var(--border-color);
+    background-color: #F8F8F8;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    /* Ubah gap: 10px menjadi padding di input-area dan text-input */
+}
+
+/* STYLING BARU UNTUK ICON UTILITY */
+.icon-utility {
+    color: var(--secondary-text);
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 15px; /* Jarak dari input/ikon lain */
+    transition: color 0.2s;
+}
+
+.icon-utility:hover {
+    color: var(--primary-green);
+}
+
+.text-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    font-size: 15px;
+    /* Tambahkan margin kanan untuk memisahkan dari tombol kirim */
+    margin-right: 15px;
+}
+
+.send-btn {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    /* Pastikan tombol send tetap di kanan */
+    flex-shrink: 0;
+}
+
+.send-btn:hover {
+    background-color: #2F8A55;
+}
+
+.send-btn .fas {
+    font-size: 16px;
+    transform: rotate(45deg);
+    margin-left: -2px;
+    margin-top: 2px;
+}
+.call-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); 
+    justify-content: center;
+    align-items: center;
+}
+
+.call-modal .modal-content {
+    background-color: var(--white);
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+}
+
+.call-modal .close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+}
+
+.call-modal .close-button:hover,
+.call-modal .close-button:focus {
+    color: var(--dark-text);
+}
+
+.call-details {
+    margin-top: 15px;
+}
+
+.call-icon {
+    font-size: 3rem;
+    color: var(--primary-green);
+    margin-bottom: 20px;
+}
+
+.call-details h2 {
+    font-size: 1.5rem;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+
+.call-details p {
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    margin-bottom: 25px;
+}
+
+.contact-info {
+    padding: 15px;
+    border-radius: 8px;
+    background-color: var(--light-green);
+    margin-bottom: 25px;
+}
+
+.contact-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--dark-text);
+}
+
+.contact-info h3 {
+    margin: 5px 0 0 0;
+    font-size: 1.2rem;
+    color: var(--primary-green);
+}
+
+.btn-call {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-green);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-call:hover {
+    background-color: #2F8A55;
+}
+
+.btn-call .fas {
+    margin-right: 8px;
+}
+.call-active-content {
+    /* Atur ulang modal content agar cocok untuk tampilan panggilan */
+    padding: 40px 30px; 
+    max-width: 350px;
+    height: auto;
+    text-align: center;
+}
+
+.calling-avatar {
+    width: 90px; /* Ukuran diperbesar sedikit */
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px auto 10px auto; /* Jarak disesuaikan */
+    border: 4px solid var(--primary-green); /* Border sedikit lebih tebal */
+}
+#call-timer { /* Styling untuk Waktu Panggilan */
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin: 10px 0 5px 0;
+    letter-spacing: 1px;
+}
+
+.call-status {
+    display: block;
+    color: var(--primary-green);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.call-active-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.calling-number {
+    font-size: 1.0rem;
+    color: var(--secondary-text);
+    margin-bottom: 30px; /* Jarak dipersingkat */
+}
+
+/* ======================================= */
+/* --- CHAT FOOTER & INPUT AREA (Layout Normal) --- */
+/* ======================================= */
+
+.chat-footer {
+    /* Padding disesuaikan */
+    padding: 10px 20px 10px 20px; 
+    border-top: 1px solid var(--border-color);
+    background-color: #FFF8E1;
+    position: relative; 
+}
+
+.input-area {
+    /* Menggunakan flex dan gap untuk tata letak sejajar dan rapi */
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+}
+
+/* Ikon Utilitas (Emoji, Paperclip) */
+.icon-utility {
+    color: var(--secondary-text);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s;
+    flex-shrink: 0; 
+}
+
+.icon-utility:hover {
+    color: var(--primary-green);
+}
+
+/* Kotak Input Teks (Memanjang) */
+.text-input {
+    flex-grow: 1; /* FIXED: Memperpanjang kotak pesan */
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    font-size: 15px;
+    margin: 0; /* Menghapus margin yang menyebabkan pemisahan */
+}
+
+/* Tombol Kirim */
+.send-btn {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+
+/* ======================================= */
+/* --- MODAL PANGGILAN & KONTROL (FIXED) --- */
+/* ======================================= */
+
+/* Kontrol Umum */
+.call-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 30px;
+}
+
+/* Tombol Kontrol Umum (Speaker, Mic) */
+.control-btn {
+    background-color: #E0E0E0; /* Latar Belakang Abu-abu Netral */
+    color: var(--dark-text); /* Warna Ikon Default */
+    border: none;
+    width: 55px; /* DIPASTIKAN SAMA */
+    height: 55px; /* DIPASTIKAN SAMA */
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Status Speaker AKTIF (Hijau Penuh) */
+.control-btn#speaker-toggle.active {
+    background-color: var(--primary-green);
+    color: var(--white);
+}
+
+/* Tombol Akhiri Panggilan (MERAH SOLID - EKSKLUSIF) */
+.end-call-btn {
+    background-color: #FF4136; 
+    color: var(--white);
+    border: none;
+    width: 65px; /* Tetap sedikit lebih besar */
+    height: 65px; 
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* --- LOGIKA MUTED MICROPHONE --- */
+
+/* Status Microphone MUTED: Tetap netral, Hanya ikonnya yang berubah ke slash */
+.control-btn#mic-toggle.muted {
+    background-color: #E0E0E0; 
+    color: var(--dark-text); 
+}
+
+/* Sembunyikan ikon slash secara default */
+#mic-toggle .fa-microphone-slash {
+    display: none;
+}
+
+/* Saat status MUTED aktif, sembunyikan ikon normal dan tampilkan ikon slash */
+.control-btn#mic-toggle.muted .fa-microphone {
+    display: none;
+}
+.control-btn#mic-toggle.muted .fa-microphone-slash {
+    display: inline;
+}
+.preview-container {
+    padding: 0 0 10px 0;
+    max-height: 150px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+    margin: 0 0 10px 0;
+    display: none; /* Sembunyikan secara default */
+}
+
+.preview-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 5px;
+    border-radius: 8px;
+    background-color: var(--white);
+    position: relative;
+    max-width: 95%;
+}
+
+.preview-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 10px;
+}
+
+.preview-filename {
+    font-size: 13px;
+    color: var(--secondary-text);
+    margin-top: 5px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 250px;
+}
+
+.remove-preview {
+    position: absolute;
+    top: -5px;
+    right: 5px;
+    background-color: #FF4136;
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    line-height: 1;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* --- Styling Pesan Multimedia (Gambar + Teks) BARU --- */
+.message.outgoing .message-content.multimedia {
+    background-color: var(--chat-bubble-green);
+    /* Hapus border-radius bawah agar terhubung dengan teks */
+    border-bottom-right-radius: 12px; 
+    padding: 10px;
+}
+
+.message-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: block;
+}

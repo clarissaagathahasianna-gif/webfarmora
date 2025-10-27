@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Proza Libre', sans-serif;
+}
+
+body {
+  background-color: #F5F9F4;
+}
+
+/* ====== CONTAINER ====== */
+.container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  padding: 20px;
+  margin-left: 32px;
+  margin-right: 32px;
+  margin-bottom: 32px;
+  margin-top: 32px;
+}
+
+.card {
+  background: #FFF8E1;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 1000px;
+  padding: 25px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.title {
+  font-size: 22px;
+  color: #264E36;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ====== FORM ====== */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ====== DROPDOWN DENGAN ICON ====== */
+.dropdown-wrapper {
+  display: flex;
+  align-items: center;
+  border: 2px solid #4A7C59;
+  border-radius: 6px;
+  background-color: #fff;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.icon-select {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+}
+
+.kategori {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: #B1B1B1;
+  background: transparent;
+}
+/* Warna teks setelah dipilih */
+.kategori:valid {
+  color: #4A7C59;
+  font-weight: 600;
+}
+
+/* Warna hover juga hijau muda */
+.kategori option:hover {
+  background-color: #E8FDE8;
+  color: #4A7C59;
+}
+
+
+.kategori-disk
+
+/* ====== UPLOAD SECTION ====== */
+.upload-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-plus {
+  width: 55px;
+  height: 55px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3A653C;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-plus:hover {
+  background-color: #58995B;
+}
+
+.img-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.img-item {
+  position: relative;
+  display: inline-block;
+}
+
+.img-item img {
+  width: 70px;
+  height: 55px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #c2e6c2;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: #e74c3c;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
+
+.img-preview img {
+  width: 70px;
+  height: 55px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* ====== DESKRIPSI ====== */
+.label {
+  font-weight: 600;
+  color: #2F4F2F;
+}
+
+.deskripsi {
+  width: 100%;
+  background-color: #E8FDE8;
+  border: 1px solid #C2E6C2;
+  border-radius: 6px;
+  padding: 15px;
+  resize: none;
+  font-size: 15px;
+  color: #333;
+  height: 100px;
+}
+
+/* ====== BUTTON KIRIM ====== */
+.btn-kirim {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 10px 20px;
+  background-color: #3A653C;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-kirim:hover {
+  background-color: #58995B;
+}
+
+.send-icon {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1); /* ubah jadi putih */
+}
+
+/* HILANGKAN CELAH PUTIH ANTARA CARD DAN FOOTER */
+body, html {
+  background-color: #F5F9F4;
+  margin: 0;
+  padding: 0;
+}
+
+/* Pastikan container tidak memberi jarak terlalu besar di bawah */
+.container {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Jika footer punya margin negatif, hilangkan */
+.footer {
+  margin-top: 0 !important;
+  padding-top: 0;
+  position: relative;
+}
+
+/* Kadang footer wave-nya naik karena overlay, paksa tempel */
+.footer-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}

@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Proza Libre', sans-serif;
+}
+
+body {
+  background-color: #F5F9F4;
+}
+
+/* ===== CARD ===== */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.card {
+  background: #FFF8E1;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 950px;
+  padding: 30px;
+  margin-left: 32px;
+  margin-right: 32px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1E4620;
+  margin-bottom: 25px;
+}
+
+/* ===== GRID FORM ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+label {
+  font-weight: 600;
+  color: #1E4620;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #1E4620;
+  border-radius: 6px;
+  background: #fff;
+  padding: 8px 10px;
+  margin-bottom: 15px;
+}
+
+.input-wrapper img {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+input, select {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+  color: #1E4620;
+  background: transparent;
+}
+
+select:invalid {
+  color: #888;
+}
+
+/* ===== BUTTONS ===== */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.btn {
+  width: 180px;
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-back {
+  background-color: #3A653C;
+  color: #fff;
+}
+
+.btn-save {
+  background-color: #3A653C;
+  color: #fff;
+}
+
+.btn:hover {
+  background-color: #4E8B54;
+}

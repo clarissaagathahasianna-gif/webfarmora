@@ -1,0 +1,204 @@
+:root {
+    --primary-green: #38A169;
+    --dark-text: #333333;
+    --white: #ffffff;
+    --border-color: #E5E7EB;
+    --red-error: #FF5733;
+    --proza-libre: 'Proza Libre', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--proza-libre);
+}
+
+body {
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* ======================================= */
+/* ====== MODAL CONTAINER ================ */
+/* ======================================= */
+
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #FFF8E1;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 400px; 
+    transition: max-width 0.3s ease;
+    overflow: hidden;
+}
+
+.modal-step {
+    padding: 20px;
+}
+/* ======================================= */
+/* ====== HEADER & CLOSE BUTTON ========== */
+/* ======================================= */
+
+.step-header, .step2-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.step2-header {
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.step-header h3, .step2-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    flex-grow: 1;
+    text-align: center;
+}
+
+.step2-header h3 {
+    text-align: left;
+}
+
+.close-button {
+    color: var(--dark-text);
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--red-error);
+}
+
+.back-button {
+    background: none;
+    border: none;
+    color: var(--dark-text);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    margin-right: 10px;
+}
+
+/* ======================================= */
+/* ====== STEP 1: OPTIONS LIST =========== */
+/* ======================================= */
+
+.report-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px; /* Tambahkan max-height jika listnya sangat panjang */
+    overflow-y: auto;
+}
+
+.report-options li {
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-text);
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.report-options li:hover {
+    background-color: #f8f8f8;
+    color: var(--primary-green);
+}
+
+.report-options li:last-child {
+    border-bottom: none;
+}
+
+/* ======================================= */
+/* ====== STEP 2: DESCRIPTION ============ */
+/* ======================================= */
+
+.description-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+
+.description-section textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    resize: none;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-family: var(--proza-libre); 
+}
+
+.submit-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #2F8A55;
+}
+/* ====== STEP 1: OPTIONS LIST =========== */
+
+.report-options li {
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark-text);
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s, color 0.2s;
+    background-color: transparent; /* biar gak muncul kotak putih */
+}
+
+/* warna latar modal jadi krem */
+.modal-content {
+    background-color: #FFF8E1;
+}
+
+/* hover: ubah warna sedikit lebih terang */
+.report-options li:hover {
+    background-color: #FFF3C0; /* krem lebih muda */
+    color: var(--primary-green);
+}
+
+/* klik (active): agak lebih pekat sedikit */
+.report-options li:active {
+    background-color: #FFF8E1;
+    color: var(--primary-green);
+}

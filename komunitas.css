@@ -1,0 +1,1225 @@
+:root {
+
+--primary-green: #38A169;
+
+--light-green: #E8F5E9;
+
+--text-color: #333333;
+
+--secondary-text-color: #6B7280; /* Warna abu-abu untuk ikon polos */
+
+--white: #ffffff;
+
+--border-color: #E5E7EB;
+
+--spacing-lg: 3rem;
+
+--spacing-md: 1.5rem;
+
+--spacing-sm: 1rem;
+
+--card-background: #F9F9F9;
+
+--comment-background: #F0F2F5;
+
+--pagination-text: #A0AEC0;
+
+}
+
+
+
+/* Reset Dasar & Font */
+
+* {
+
+margin: 0;
+
+padding: 0;
+
+box-sizing: border-box;
+
+}
+
+
+
+body {
+
+font-family: 'Proza Libre', sans-serif;
+
+color: var(--text-color);
+
+line-height: 1.6;
+
+background-color: var(--white);
+
+font-weight: 400;
+
+}
+
+
+
+.container {
+
+max-width: 1200px;
+
+margin: 0 auto;
+
+padding: 0 20px;
+
+}
+
+
+
+/* --- HEADER KOMUNITAS --- */
+
+.hero-section {
+
+text-align: left;
+
+padding: 100px 20px;
+
+background: none; /* hilangkan warna/card khusus */
+
+}
+
+
+
+.hero-section h1 {
+
+font-size: 48px;
+
+font-weight: 700;
+
+margin-bottom: 10px;
+
+color: #2f3e1f;
+
+text-align: left;
+
+}
+
+
+
+.hero-section p {
+
+font-size: 18px;
+
+color: #3c5130;
+
+text-align: justify;
+
+}
+
+
+
+.hero-content-container {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+max-width: 1200px;
+
+margin: 0 auto;
+
+padding: 0 20px;
+
+}
+
+
+
+.hero-text-content {
+
+max-width: 50%;
+
+}
+
+
+
+.hero-text-content h1 {
+
+font-size: 3rem;
+
+line-height: 1.1;
+
+margin-bottom: 1rem;
+
+font-weight: 800;
+
+font-family: 'Proza Libre', sans-serif;
+
+
+
+/* WARNA GRADIENT */
+
+background: linear-gradient(90deg, #2F4F2F 0%, #3FA34D 40%, #4CAF50 100%);
+
+-webkit-background-clip: text;
+
+-webkit-text-fill-color: transparent;
+
+}
+
+
+
+
+
+.hero-text-content p {
+
+font-size: 0.9rem;
+
+margin-bottom: var(--spacing-lg);
+
+color: rgb(30, 59, 30);
+
+/* PROZA LIBRE BOLD (700) */
+
+font-weight: 700;
+
+text-align: justify;
+
+}
+
+
+
+.hero-image {
+
+max-width: 350px;
+
+}
+
+
+
+.farmer-img {
+
+width: 100%;
+
+height: auto;
+
+display: block;
+
+}
+
+
+
+/* Tombol CTA */
+
+.cta-button {
+
+display: inline-block;
+
+padding: 10px 20px;
+
+border-radius: 8px;
+
+text-decoration: none;
+
+font-weight: 600;
+
+transition: background-color 0.3s;
+
+cursor: pointer;
+
+}
+
+
+
+.primary-btn {
+
+background-color: var(--primary-green);
+
+color: var(--white);
+
+border: 2px solid var(--primary-green);
+
+}
+
+
+
+.primary-btn:hover {
+
+background-color: #2e8b57;
+
+}
+
+
+
+.primary-btn.small {
+
+padding: 8px 15px;
+
+font-size: 0.9rem;
+
+}
+
+
+
+
+
+/* --- NAVIGASI KOMUNITAS (DIPUSATKAN DENGAN ICON) --- */
+
+.main-content {
+
+padding-bottom: var(--spacing-lg);
+
+}
+
+
+
+.community-nav {
+    display: flex;
+    /* Perubahan yang diminta sebelumnya: Dipusatkan */
+    justify-content: center; 
+    /* Perubahan yang diminta sebelumnya: Jarak antar item */
+    gap: 60px; 
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+
+.community-nav .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--secondary-text-color);
+    padding: 5px 0;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+    font-size: 1rem;
+}
+
+.community-nav .nav-icon {
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+}
+
+.community-nav .nav-item:hover,
+.community-nav .nav-item.active {
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+
+
+.community-nav .nav-item.active::after {
+
+content: '';
+
+position: absolute;
+
+bottom: -11px;
+
+left: 0;
+
+width: 100%;
+
+height: 3px;
+
+background-color: var(--primary-green);
+
+border-radius: 2px;
+
+}
+
+
+
+.section-title {
+
+font-size: 1.5rem;
+
+font-weight: 700;
+
+color: var(--text-color);
+
+margin-top: var(--spacing-md);
+
+margin-bottom: var(--spacing-md);
+
+text-align: left;
+
+}
+
+
+
+/* --- POSTINGAN & KOMENTAR (KONTENER UTAMA) --- */
+
+.post-list {
+
+display: flex;
+
+flex-direction: column;
+
+gap: var(--spacing-md);
+
+background-color: var(--card-background);
+
+padding: var(--spacing-md);
+
+border-radius: 12px;
+
+}
+
+
+
+/* Kartu Postingan Utama (Postingan + Komentar) */
+
+.post-card {
+
+border: 1px solid var(--border-color);
+
+border-radius: 12px;
+
+padding: var(--spacing-md);
+
+background-color: #FFF8E1;
+
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+}
+
+
+
+.post-header {
+
+display: flex;
+
+align-items: center;
+
+margin-bottom: var(--spacing-sm);
+
+position: relative;
+
+}
+
+
+
+.avatar {
+
+width: 40px;
+
+height: 40px;
+
+border-radius: 50%;
+
+object-fit: cover;
+
+margin-right: 10px;
+
+border: 1px solid var(--border-color);
+
+}
+
+.avatar.small {
+    width: 40px;
+
+height: 40px;
+
+border-radius: 50%;
+
+object-fit: cover;
+
+margin-right: 10px;
+
+border: 1px solid var(--border-color);
+}
+
+
+
+.avatar.small {
+
+width: 30px;
+
+height: 30px;
+
+margin-right: 8px;
+
+}
+
+
+
+.post-meta {
+
+display: flex;
+
+flex-direction: column;
+
+}
+.comment-meta {
+
+display: flex;
+
+flex-direction: column;
+
+}
+
+
+
+.username {
+
+font-weight: 600;
+
+color: var(--text-color);
+
+font-size: 0.95rem;
+
+}
+
+
+
+.date {
+
+font-size: 0.75rem;
+
+color: var(--secondary-text-color);
+
+}
+
+
+
+.report-link {
+
+position: absolute;
+
+right: 0;
+
+font-size: 0.8rem;
+
+color: var(--secondary-text-color);
+
+text-decoration: none;
+
+font-weight: 500;
+
+}
+
+
+
+.report-link.small {
+
+font-size: 0.8rem;
+
+}
+
+
+
+.post-body {
+
+margin-bottom: var(--spacing-sm);
+
+}
+
+
+
+.post-image {
+
+max-width: 200px;
+
+max-height: 200px;
+
+object-fit: cover;
+
+border-radius: 8px;
+
+margin-bottom: 3px;
+
+padding: 5px;
+
+}
+
+
+
+.post-body p {
+
+ background-color: #F0FFE8;
+  border-radius: 15px;
+  padding: 15px 18px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #003700;
+  
+
+}
+
+
+
+/* --- POST FOOTER (Like, Retweet, Comment) --- */
+
+.post-footer {
+
+display: flex;
+
+gap: 15px;
+
+font-size: 0.85rem;
+
+color: var(--secondary-text-color);
+
+border-top: none; /* Garis pendek dihilangkan */
+
+padding-top: 10px;
+
+margin-top: 10px;
+
+}
+
+
+
+/* Aturan untuk ikon (i) di dalam post-footer */
+
+.post-footer i {
+
+font-size: 1.1rem;
+
+color: var(--secondary-text-color); /* KUNCI: Warna abu-abu/polos default untuk SEMUA ikon */
+
+cursor: pointer;
+
+vertical-align: middle;
+
+transition: color 0.2s ease, transform 0.2s ease;
+
+}
+
+
+
+/* Aturan untuk teks angka (span) di samping ikon */
+
+.post-footer .stats {
+
+display: flex;
+
+align-items: center;
+
+gap: 4px;
+
+}
+
+
+
+
+.post-footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  position: relative;
+}
+
+.stats img {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.2s ease;
+}
+
+.stats span {
+  font-size: 14px;
+}
+
+/* efek like */
+.liked img {
+  transform: scale(1.3);
+}
+
+.like-burst {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  top: -5px;
+  left: -5px;
+  background: url('assets/like-burst.svg') no-repeat center/contain;
+  opacity: 0;
+  animation: burst 0.4s ease forwards;
+}
+
+@keyframes burst {
+  0% { opacity: 1; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+/* popup share */
+.share-popup {
+  position: absolute;
+  top: -70px;
+  left: -20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  padding: 10px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+  width: 160px;
+}
+
+.share-popup button {
+  background: #f3f3f3;
+  border: none;
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.share-popup button:hover {
+  background: #e0e0e0;
+}
+
+.show-popup {
+  display: flex;
+}
+/* ANIMASI LIKE DENGAN SPARKLE UPGRADE ✨ */
+.like-container {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.like-container.liked .icon-like {
+  transform: none !important; /* pastikan gak membesar */
+  filter: none !important; /* hapus efek visual yang bikin ilusi besar */
+  opacity: 0.9;
+  transition: opacity 0.2s ease-in-out;
+}
+/* Titik-titik sparkle */
+.sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+  animation: sparkleMove 0.8s ease-out forwards;
+  background: radial-gradient(circle, #4CAF50, transparent);
+  color: #4CAF50;
+}
+
+@keyframes sparkleMove {
+  0% {
+    opacity: 1;
+    transform: scale(0.5) translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3) translate(var(--x), var(--y));
+  }
+}
+
+
+/* SHARE POPUP STYLE */
+.share-popup {
+  display: none;
+  position: absolute;
+  top: -70px;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  z-index: 10;
+}
+
+.share-popup button {
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.share-popup button:hover {
+  background: #f3f3f3;
+}
+
+.show-popup {
+  display: block;
+}
+
+
+
+
+/* WARNA HIJAU PENUH (SOLID) UNTUK IKON YANG AKTIF */
+
+/* Hanya ikon yang memiliki kelas fa-solid DAN active yang akan berwarna hijau */
+
+.like-btn.fa-solid.active,
+
+.reshare-btn.fa-solid.active,
+
+.comment-btn.fa-solid.active {
+
+color: var(--primary-green) !important;
+
+}
+
+
+
+/* Hover effect */
+
+.like-btn:hover,
+
+.reshare-btn:hover,
+
+.comment-btn:hover {
+
+color: var(--text-color);
+
+transform: scale(1.1);
+
+}
+
+
+
+/* --- KOMENTAR CONTAINER --- */
+
+
+
+.comment-list-container {
+
+background-color: transparent;
+
+padding: 0;
+
+border: none;
+
+margin-top: 0; /* Dikembalikan ke 0 agar post card tidak terlalu jauh */
+margin-left: 0;
+
+max-width: 100%;
+
+/* Pastikan tersembunyi secara default */
+
+display: none;
+
+}
+
+
+
+/* Kelas untuk menampilkan komentar saat diklik */
+
+.comment-list-container.show {
+
+display: block !important;
+margin-top: var(--spacing-md);
+
+}
+
+
+
+.comment-title {
+
+font-size: 1.2rem;
+
+font-weight: 700;
+
+margin-bottom: 10px;
+
+color: var(--text-color);
+
+padding-top: 10px;
+
+border-top: 1px solid var(--border-color); /* Garis pemisah komentar dari post-footer */
+
+}
+
+
+
+.comment-card {
+
+background-color: #FFF8E1;
+
+border-radius: 8px;
+
+padding: 12px;
+
+margin-bottom: 10px;
+
+border: 1px solid var(--border-color);
+
+}
+
+
+
+.comment-card .comment-header {
+
+display: flex;
+
+align-items: center;
+
+position: relative;
+
+margin-bottom: 5px;
+
+}
+
+
+
+.comment-card p {
+
+background-color: #F0FFE8; 
+  border-radius: 15px;
+  padding: 15px 18px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #003700;
+}
+
+
+
+.comment-card .comment-footer {
+
+display: flex;
+
+gap: 15px;
+
+font-size: 0.85rem;
+
+color: var(--secondary-text-color);
+
+border-top: none; /* Garis pendek dihilangkan */
+
+padding-top: 10px;
+
+margin-top: 10px;
+}
+
+
+
+/* --- PAGINATION & MISC --- */
+
+.pagination {
+
+display: flex;
+
+justify-content: center;
+
+margin-top: var(--spacing-md);
+
+gap: 5px;
+
+}
+
+
+
+.page-link {
+
+display: inline-flex;
+
+justify-content: center;
+
+align-items: center;
+
+width: 30px;
+
+height: 30px;
+
+text-decoration: none;
+
+color: var(--pagination-text);
+
+border: 1px solid var(--border-color);
+
+border-radius: 6px;
+
+font-size: 0.9rem;
+
+font-weight: 500;
+
+transition: background-color 0.2s, color 0.2s;
+
+}
+
+
+
+.page-link:hover {
+
+background-color: var(--light-green);
+
+color: var(--primary-green);
+
+}
+
+
+
+.page-link.active {
+
+background-color: var(--primary-green);
+
+color: var(--white);
+
+border-color: var(--primary-green);
+
+}
+
+
+
+/* --- EDITOR AREA --- */
+
+.editor-area {
+
+background-color: var(--white);
+
+border: 1px solid var(--border-color);
+
+border-radius: 12px;
+
+padding: var(--spacing-sm);
+
+margin-top: 15px;
+
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+}
+
+/* ... (Editor styling lainnya) ... */
+
+.nav-icon,
+
+.icon-report {
+
+width: 20px;
+
+height: 20px;
+
+vertical-align: middle;
+
+}
+
+.icon-report.small {
+
+width: 20px;
+
+height: 20px;
+
+}
+
+
+/* ================================================= */
+/* --- GAYA FORMULIR BALASAN (DIPINDAHKAN KE SINI AGAR SELALU AKTIF) --- */
+/* ================================================= */
+
+div.comment-list-container div.send-reply-area {
+    /* Menyatukan formulir di dalam comment-list-container */
+    background-color: transparent !important; 
+    border: none !important;
+    padding: var(--spacing-md) 0 0 0 !important; 
+    margin-top: var(--spacing-md) !important;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-color) !important; /* Garis pemisah dari komentar di atas */
+}
+
+/* Kotak Input (Textarea) */
+div.send-reply-area textarea {
+    width: 100% !important;
+    min-height: 80px !important; 
+    padding: 15px 18px !important; 
+    border: none !important; 
+    border-radius: 15px !important; 
+    background-color: #F0FFE8 !important; /* Warna background hijau muda */
+    font-size: 16px !important;
+    color: #003700 !important;
+    resize: vertical !important; 
+    margin-bottom: 15px !important; 
+    font-family: 'Proza Libre', sans-serif !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+div.send-reply-area textarea::placeholder {
+    color: #003700; 
+    opacity: 0.7; 
+}
+
+div.send-reply-area textarea:focus {
+    outline: none !important; 
+    box-shadow: 0 0 0 2px rgba(56, 161, 105, 0.3) !important; 
+}
+
+/* Kontainer Tombol */
+div.send-reply-button-container {
+    text-align: right !important; 
+    padding-bottom: 10px !important; 
+}
+
+/* Tombol Kirim Balasan */
+div.send-reply-button-container button.send-reply-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important; 
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    background-color: var(--primary-green) !important;
+    color: var(--white) !important;
+    border: none !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+    font-size: 1rem !important;
+    min-width: 120px !important; 
+    height: 40px !important;
+}
+
+div.send-reply-button-container button.send-reply-button:hover {
+    background-color: #2e8b57 !important;
+}
+
+div.send-reply-button-container button.send-reply-button img {
+    width: 18px !important; 
+    height: 18px !important;
+    filter: brightness(0) invert(1) !important;
+}
+/* ==================================================== */
+
+
+
+/* ... (Responsive Adjustments) ... */
+
+@media (max-width: 992px) {
+
+.header-content {
+
+flex-direction: column;
+
+text-align: center;
+
+}
+
+
+
+.header-text {
+
+max-width: 100%;
+
+margin-bottom: 30px;
+
+}
+
+
+
+.header-text h1 {
+
+font-size: 2rem;
+
+}
+
+
+
+.header-text p {
+
+margin-bottom: 20px;
+
+}
+
+}
+
+@media (max-width: 600px) {
+
+.header-komunitas {
+
+padding: 40px 0;
+
+}
+
+
+.header-text h1 {
+
+font-size: 1.8rem;
+
+}
+
+
+
+.community-nav {
+
+justify-content: flex-start;
+
+padding-bottom: 8px;
+
+}
+
+
+
+.community-nav .nav-item {
+
+font-size: 0.9rem;
+
+}
+
+
+
+.community-nav .nav-item.active::after {
+
+bottom: -9px;
+
+}
+
+
+
+.section-title {
+
+font-size: 1.3rem;
+
+}
+
+
+
+.post-card {
+
+padding: 15px;
+
+}
+
+
+.post-image {
+
+max-height: 250px;
+
+}
+
+
+
+.report-link {
+
+font-size: 0.7rem;
+
+}
+
+
+
+.editor-toolbar button {
+
+padding: 5px 8px;
+
+font-size: 0.8rem;
+
+}
+}

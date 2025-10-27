@@ -1,0 +1,61 @@
+/* Styles for Tambah Produk page */
+:root{
+  --bg: #EAF6EB;
+  --card: #FFF8E1;
+  --card-alt: #fbf7ec;
+  --accent: #2f7a3a;
+  --muted: #6b7a69;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --pad: 18px;
+}
+
+*{box-sizing:border-box;font-family:'Proza Libre',system-ui,Arial}
+body{background:var(--bg);color:#2d4739;margin:0}
+.container{display:flex;gap:24px;padding:28px}
+.sidebar{width:240px;background:var(--card);border-radius:12px;padding:1rem 0;position:sticky;top:28px;height:calc(100vh - 56px);overflow:auto}
+.logo img{width:60px;margin:0 auto 12px;display:block}
+.sidebar nav{display:flex;flex-direction:column;padding:0 1rem}
+.sidebar nav a{padding:10px 14px;border-radius:18px;text-decoration:none;color:var(--accent);margin:4px 0}
+.sidebar nav a.active{background:var(--accent);color:#fff}
+
+.main-content{flex:1;padding:0 2rem}
+.navbar{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:18px;border-radius:12px;margin-bottom:14px}
+.search-bar{display:flex;align-items:center;gap:8px;background:#fff;padding:6px 8px;border-radius:12px}
+
+.product-form{max-width:1200px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--radius-lg);padding:18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+.card h3{margin:0 0 12px;color:var(--accent)}
+.row{display:flex;gap:12px}
+.field{display:flex;flex-direction:column;flex:1}
+.field.full{width:100%}
+.field .label-text{font-weight:700;margin-bottom:8px;color:var(--muted)}
+.field input[type=text],.field input[type=number],.field select,.field textarea{padding:10px;border-radius:8px;border:1px solid rgba(16,24,40,0.06);background:#fff}
+
+.price-box{display:inline-flex;align-items:center;gap:8px;background:var(--card-alt);padding:10px 12px;border-radius:8px;font-weight:800;color:var(--accent)}
+.price-box input{border:none;width:100px;background:transparent;padding:0;font-weight:800}
+
+.media-card{display:flex;gap:20px;align-items:flex-start}
+.media-left{flex:1}
+.media-right{width:320px}
+.main-image-wrap{display:flex;align-items:center;gap:12px}
+.main-preview{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.04);background:#fff}
+.btn-upload{display:inline-block;background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+.thumbs-wrap{display:flex;gap:8px;margin-top:8px;align-items:center}
+.thumb{width:56px;height:56px;border-radius:8px;background:#fff;border:1px dashed rgba(0,0,0,0.06);background-size:cover;background-position:center}
+.add-thumb{display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;background:var(--accent);cursor:pointer}
+
+.media-right h3{margin-top:0}
+.payment-list{display:flex;flex-direction:column;gap:8px}
+.payment-list label{display:flex;align-items:center;gap:8px}
+
+.form-actions{display:flex;justify-content:flex-start;padding-top:6px}
+.btn-save{background:var(--accent);color:#fff;padding:12px 24px;border-radius:14px;border:none;font-weight:800;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,0.03)}
+
+@media(max-width:900px){
+  .row{flex-direction:column}
+  .media-card{flex-direction:column}
+  .media-right{width:100%}
+  .container{padding:16px}
+}

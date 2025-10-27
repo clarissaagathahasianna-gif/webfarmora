@@ -1,0 +1,481 @@
+/* ========== RESET DASAR UNTUK BODY DAN HTML ========== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Hindari scroll horizontal */
+  box-sizing: border-box;
+}
+
+/* Pastikan navbar dan footer full width */
+nav, footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mengimpor Font Proza Libre dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;700;800&display=swap');
+
+/* GLOBAL STYLES & RESET */
+:root {
+    --primary-green: #38A169; /* Warna hijau utama */
+    --light-green: #E8F5E9;   /* Background hijau muda */
+    --text-color: #333333;
+    --secondary-text-color: #6B7280;
+    --white: #ffffff;
+    --yellow-star: #FBBF24;
+    --border-color: #E5E7EB;
+    --spacing-lg: 3rem;
+    --spacing-md: 1.5rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.cta-button {
+  display: inline-flex; /* agar gambar dan teks sejajar */
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* jarak antara icon dan teks */
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn-icon {
+  width: 18px;    /* sesuaikan ukuran ikon */
+  height: 18px;
+  object-fit: contain;
+}
+
+.primary-btn {
+    background-color: #3A653C;
+    color: var(--white);
+    border: 2px solid var(--primary-green);
+}
+
+.primary-btn:hover {
+    background-color: #58995B;
+}
+
+.secondary-btn {
+    background-color: #3A653C;
+    color: var(--white);
+    border: 2px solid var(--primary-green);
+}
+
+.secondary-btn:hover {
+    background-color: #58995B;
+}
+
+/* Bagian hero */
+.hero-section {
+  text-align: left;
+  padding: 100px 20px;
+  background: none; /* hilangkan warna/card khusus */
+}
+
+.hero-section h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #2f3e1f;
+   text-align: left; 
+}
+
+.hero-section p {
+  font-size: 18px;
+  color: #3c5130;
+  text-align: justify;
+}
+
+.hero-content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hero-text-content {
+    max-width: 50%;
+}
+
+.hero-text-content h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    font-family: 'Proza Libre', sans-serif;
+
+    /* WARNA GRADIENT */
+    background: linear-gradient(90deg, #2F4F2F 0%, #3FA34D 40%, #4CAF50 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text-content p {
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-lg);
+    color: rgb(30, 59, 30);
+    /* PROZA LIBRE BOLD (700) */
+    font-weight: 700; 
+     text-align: justify;
+}
+
+.hero-image {
+    max-width: 350px; 
+    margin-top: -50px;
+}
+
+.farmer-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-bottom-image {
+  position: relative;
+  margin: var(--spacing-lg) auto;
+  max-width: 1000px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: var(--spacing-md) 0;
+  text-align: center;
+}
+
+.hero-bottom-image p {
+  position: absolute;
+  top: 60%; /* dari sebelumnya 20% */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+  z-index: 2;
+}
+
+.banner {
+  position: relative;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.farmer-book-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.blog-title {
+    margin-top: var(--spacing-lg);
+    font-weight: 600;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.blog-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #FFF8E1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.blog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.blog-card img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover;
+    display: block;
+}
+
+.blog-info {
+    padding: var(--spacing-md);
+}
+
+body, button, input, textarea {
+  font-family: "Proza Libre", sans-serif;
+}
+
+/* CONTAINER UTAMA */
+.keranjang-container {
+  background-color: #fff8e1;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  padding: 15px;
+  margin-left: 32px;
+  margin-right: 32px;
+  margin-bottom: 60px;
+}
+
+.keranjang-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 600;
+  padding-bottom: 10px; /* tambahin jarak biar garis gak terlalu nempel */
+  border-bottom: 1.5px solid #ddd5ad; /* garis pembatas halus kayak produk-card */
+}
+
+
+.hapus-btn {
+  background-color: #3A653C;
+  color: white;
+  border: none;
+  padding: 6px 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: "Proza Libre", sans-serif;
+  font-weight: 600; /* Tambahan agar teks bold seperti tombol Beli Sekarang */
+}
+
+
+.hapus-btn:hover{
+    background-color: #58995B;
+}
+.hapus-btn img {
+  width: 16px;
+}
+
+/* PRODUK CARD */
+.produk-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 12px;
+  border-bottom: 1.5px solid #ddd5ad; /* garis pembatas halus */
+}
+
+.produk-card:last-child {
+  border-bottom: none; /* hapus garis di item terakhir */
+}
+
+
+.produk-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.produk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.produk-item img {
+  width: 65px;
+  height: 65px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.deskripsi p {
+  margin: 0;
+  font-size: 14px;
+  color: #2e4626;
+}
+
+.deskripsi span {
+  font-size: 13px;
+  color: #555;
+}
+
+.produk-total {
+  position: relative;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* biar semua ke kanan */
+}
+
+.produk-total p {
+  font-size: 13px;
+  margin: 0;
+  color: #444;
+}
+
+.produk-total h4 {
+  margin: 4px 0;
+  color: #1f4e1f;
+}
+
+
+/* ikon hapus tetap di atas */
+.hapus-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.hapus-produk {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hapus-produk img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+  transition: 0.2s;
+}
+
+.hapus-produk img:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* posisi Total dan Harga sejajar */
+.total-row {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* jarak antara “Total:” dan harga */
+  margin-right: 14px; /* geser sedikit ke kanan */
+}
+
+.total-row p {
+  font-size: 14px;
+  color: #2b4b2b;
+  font-weight: 600;
+  margin: 0;
+}
+
+.total-row h4 {
+  font-size: 16px;
+  color: #1f4e1f;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* tombol jumlah di bawahnya */
+.jumlah-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px; /* jarak vertikal dari harga */
+  margin-right: 14px; /* sejajarkan ke kanan juga */
+}
+
+.jumlah-btn button {
+  background: none;
+  border: 1.5px solid #3a653c;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  color: #3a653c;
+  font-weight: 600;
+}
+
+/* FOOTER */
+.keranjang-footer {
+  display: flex;
+  justify-content: flex-end; /* dorong ke kanan */
+  align-items: center;
+  gap: 20px; /* jarak antara total dan tombol */
+  padding-top: 10px;
+  border-top: 1.5px solid #eee;
+}
+
+.total-harga {
+  display: flex;
+  justify-content: space-between; /* pisahkan teks kiri-kanan */
+  align-items: center;
+  gap: 830px; /* jarak antar teks total dan harga */
+  min-width: 200px; /* biar gak terlalu rapat */
+}
+
+
+.total-harga p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f4e1f;
+}
+
+.total-harga h3 {
+  margin: 0;
+  color: #1f4e1f;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+
+.beli-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #3b5a32;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 3px 4px rgba(0,0,0,0.2);
+}
+.beli-btn img {
+  width: 18px;
+}
+.beli-btn:hover {
+  background-color: #58995B;
+}
+
+/* === CUSTOM CEKLIS HIJAU === */
+input[type="checkbox"] {
+  accent-color: #3b5a32; /* Warna hijau saat dicentang */
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* (Opsional) kalau mau tampilan lebih halus */
+input[type="checkbox"]:checked {
+  transform: scale(1.1);
+  transition: all 0.15s ease;
+}
+
+
+
+

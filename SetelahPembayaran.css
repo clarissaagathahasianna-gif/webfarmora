@@ -1,0 +1,379 @@
+/* Mengimpor Font Proza Libre dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;700;800&display=swap');
+:root {
+    --primary-green: #38A169;
+    --dark-green: #0F1B0F;
+    --text-color: #333333;
+    --white: #ffffff;
+    --dot-blue: #4285F4;
+    --dot-yellow: #FBBC05;
+    --dot-red: #EA4335;
+    --dot-green: #34A853;
+    --spacing-lg: 3rem; 
+    --farmora-green: #4CAF50;
+    --border-color: #E5E7EB;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Proza Libre', sans-serif; /* Menggunakan Proza Libre sesuai import */
+}
+
+body {
+    font-family: 'Proza Libre', sans-serif;
+  background: linear-gradient(to bottom, #E9F5EA 0%, #FFFFFF 100%);
+  background-attachment: fixed;
+  color: #2f3e1f;
+  margin: 0;
+  padding: 0;
+}
+
+/* ======================================= */
+/* ====== HERO SECTION (Main Layout) ===== */
+/* ======================================= */
+
+.hero-section {
+    /* Hapus max-width 700px agar produk card bisa full width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* max-width: 700px; <--- DIHAPUS */
+    text-align: center;
+    position: relative;
+    padding-bottom: 50px;
+}
+
+/* ---------------- Gambar Petani ---------------- */
+.hero-image {
+    position: relative;
+    padding: 50px 0 20px 0;
+}
+
+.farmer-img {
+    width: 250px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    z-index: 5;
+    position: relative;
+}
+
+/* ---------------- Teks Konten Utama ---------------- */
+
+.hero-content-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-text-content {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.hero-text-content h1 {
+    /* FONT 64px (4rem) terlalu besar untuk 2 baris. Disesuaikan ke 2.5rem agar 2 baris */
+    font-size: 2.3rem; 
+    font-weight: 1000; /* 3000 tidak valid, menggunakan 800 (Extra Bold) */
+    color: var(--dark-green);
+    line-height: 1.1;
+    max-width: 450px; /* Ditingkatkan agar 2 baris lebih rapi */
+    margin: 0 auto 15px auto;
+    background: linear-gradient(90deg, #2F4F2F 0%, #3FA34D 40%, #4CAF50 100%); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+.hero-text-content p {
+    /* MODIFIKASI: Ukuran Font 22px (1.375rem) */
+    font-size: 1.200rem; 
+    color: #003700;
+    line-height: 1.5;
+    max-width: 450px;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+/* ---------------- Tombol Rating ---------------- */
+.btn-rating {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border: none;
+    padding: 12px 35px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 60px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-rating:hover {
+    background-color: #58995b;
+}
+
+/* ---------------- Judul Produk Kebun Kami ---------------- */
+.judul {
+    /* Margin dipertahankan tetapi pasti terpusat karena parent tidak dibatasi */
+    margin: 30px auto 10px auto; 
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #000700;
+    text-align: center; 
+    width: 100%;
+}
+.judul p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: center; 
+}
+
+
+/* ======================================= */
+/* ====== ORNAMEN (Titik-titik Warna) ==== */
+/* ======================================= */
+
+.hero-image::before,
+.hero-image::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Titik Hijau Kiri Atas */
+.hero-image::before {
+    background-color: var(--dot-green);
+    top: 50px;
+    left: 100px;
+    width: 12px;
+    height: 12px;
+}
+
+/* Titik Kuning Kanan Atas */
+.hero-image::after {
+    background-color: var(--dot-yellow);
+    top: 60px;
+    right: 100px;
+    width: 8px;
+    height: 8px;
+}
+
+/* Ornamen di sekitar teks */
+
+.hero-section::before,
+.hero-section::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Titik Biru Kiri Tengah */
+.hero-section::before {
+    background-color: var(--dot-blue);
+    top: 330px;
+    left: 500px;
+}
+
+/* Titik Merah Kanan Bawah */
+.hero-section::after {
+    background-color: var(--dot-red);
+    top: 450px;
+    right: 470px;
+}
+
+/* ======================================= */
+/* ====== PRODUK CARD LAYOUT ============= */
+/* ======================================= */
+
+.produk-container {
+    display: grid;
+    /* Mengatur agar grid selalu memiliki 3 kolom dengan lebar yang sama */
+    grid-template-columns: repeat(3, 1fr); 
+    
+    gap: 20px;
+    padding: 0 15px;
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.produk-card {
+    background-color: #FFF8E1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 10px;
+    transition: transform 0.3s;
+    
+    /* PENTING: Mengatur lebar kartu agar seragam dan proporsional */
+    width: 100%; /* Memastikan kartu memenuhi lebar kolom 1fr */
+    max-width: 380px; /* Menjaga agar kartu tidak terlalu lebar di layar besar */
+    
+    /* Gunakan justify-self: stretch jika ingin kartu memenuhi kolom sepenuhnya, 
+       tapi kita pertahankan 100% width di sini */
+}
+
+.produk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.produk-card img {
+    width: 100%;
+    /* Mengatur tinggi gambar agar proporsi vertikal terjaga */
+    height: 180px; 
+    object-fit: cover; /* Kunci agar gambar terpotong rapi tanpa merusak aspek rasio */
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.produk-card p {
+  text-align: left;
+  margin-left: 10px; /* opsional: biar ada jarak dari pinggir */
+}
+
+.produk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.produk-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.produk-icons {
+    display: flex;
+    gap: 5px;
+}
+
+.produk-icons .icon-btn {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.produk-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.diskon {
+  background-color: #e8f9e9;
+  color: #2b7a2b;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.rating {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.harga {
+  color: #1b5e20;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.harga-coret {
+  color: #888;
+  font-size: 0.8rem;
+  text-decoration: line-through;
+}
+
+.produk-footer {
+    font-size: 12px;
+    color: #9E9E9E;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 5px;
+    text-align: left;
+    margin-left: 10px;
+}
+/* --- Pagination (Scroll ke Samping) --- */
+
+.pagination-container {
+    display: flex;
+    justify-content: center; 
+    margin: 40px auto 50px auto; 
+    width: 90%;
+    max-width: 1280px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+}
+
+.page-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-family: 'Proza Libre', sans-serif; 
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--secondary-text-color); 
+    
+    width: 40px; 
+    height: 40px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid #E0E0E0;
+    transition: all 0.2s;
+}
+
+/* Style untuk Tombol Prev/Next (Ikon) */
+.page-link.prev,
+.page-link.next {
+    font-size: 14px;
+    color: var(--farmora-green); 
+}
+
+/* Style Halaman Aktif */
+.page-link.active {
+    color: white; 
+    background-color: var(--farmora-green); 
+    border-color: var(--farmora-green);
+}
+
+/* Style Tombol yang dinonaktifkan */
+.page-link.disabled {
+    color: #CCCCCC;
+    border-color: #F0F0F0;
+    cursor: not-allowed;
+}
+
+/* Style saat hover pada tombol yang tidak aktif */
+.page-link:not(.active):not(.disabled):hover {
+    background-color: #F0F0F0;
+    border-color: #CCCCCC;
+    color: var(--farmora-green);
+}
+
+/* Style untuk Ellipsis (...) */
+.ellipsis {
+    color: var(--secondary-text-color);
+    font-size: 16px;
+    padding: 0 5px;
+}

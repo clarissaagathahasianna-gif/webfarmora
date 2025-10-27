@@ -1,0 +1,565 @@
+/* Mengimpor Font Proza Libre dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;700;800&display=swap');
+
+/* GLOBAL STYLES & RESET */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: 'Proza Libre', sans-serif;
+  background: linear-gradient(#E8F5E9, #FFFFFF);
+  color: #333333;
+}
+
+
+
+:root {
+    --primary-green: #38A169; /* Warna hijau utama */
+    --light-green: #E8F5E9;   /* Background hijau muda */
+    --text-color: #333333;
+    --secondary-text-color: #6B7280;
+    --white: #ffffff;
+    --yellow-star: #FBBF24;
+    --border-color: #E5E7EB;
+    --spacing-lg: 3rem;
+    --spacing-md: 1.5rem;
+    --farmora-green: #4CAF50;
+    --light-green-bg: #E8F5E9; /* Background untuk tag aktif */
+    --border-color: #E0E0E0;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #E9F5EA 0%, #FFFFFF 100%);
+  background-attachment: fixed;
+  color: #2f3e1f;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+    width: 100%;
+}
+.hero-bottom-image {
+  position: relative;
+  margin: var(--spacing-lg) auto;
+  max-width: 1000px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: var(--spacing-md) 0;
+  text-align: center;
+}
+
+
+.hero-bottom-image p {
+  position: absolute;
+  top: 60%; /* dari sebelumnya 20% */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+  z-index: 2;
+}
+
+
+.image-scroll-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* hilangkan scrollbar di Firefox */
+}
+
+.image-scroll-container::-webkit-scrollbar {
+  display: none; /* hilangkan scrollbar di Chrome/Safari */
+}
+
+.image-scroll-container img {
+  width: 100%;
+  max-width: 1000px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 20px;
+  flex-shrink: 0;
+  margin-right: var(--spacing-sm);
+}
+.field-img {
+  width: calc(100% - 64px); /* Kurangi total jarak margin */
+  height: 350px;
+  /* object-fit: cover; */
+  border-radius: 20px;
+  /* display: block;
+  margin-left: 32px;
+  margin-right: 32px; */
+  padding: 32px;
+}
+
+/* Tombol navigasi slide sekarang relatif terhadap .hero-bottom-card */
+.hero-bottom-card .slide-nav { 
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--white);
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 11;
+    font-size: 1.5rem;
+    border-radius: 50%;
+}
+
+.hero-bottom-card .slide-nav.prev { left: 15px; } 
+.hero-bottom-card .slide-nav.next { right: 15px; } 
+.scroll-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background 0.3s ease;
+}
+
+.scroll-btn:hover {
+  background: #e8f9e9;
+}
+
+.scroll-btn.prev {
+  left: -15px;
+}
+
+.scroll-btn.next {
+  right: -15px;
+}
+
+
+/* --- Search and Filter Area (TATA LETAK SEJAJAR) --- */
+.search-container {
+    width: 90%; 
+    max-width: 1280px;
+    margin: 25px auto 0 auto; 
+    padding: 0 15px;
+}
+
+.search-filter-integrated {
+    display: flex; 
+    align-items: center;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    height: 50px; 
+    overflow: hidden;
+}
+
+.search-box-integrated {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; 
+    padding: 0 15px;
+    height: 100%;
+}
+
+.search-box-integrated input[type="text"] {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    font-size: 16px;
+    background-color: transparent;
+    color: var(--text-secondary);
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Filter Dropdown Styling */
+.filter-dropdown-wrapper {
+    position: relative;
+    height: 100%;
+    border-left: 1px solid var(--border-color);
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    height: 100%;
+    transition: none;
+}
+
+.filter-btn:hover {
+    background-color: #f7f7f7;
+}
+.dropdown-content {
+    /* PENTING: Penempatan dan tampilan */
+    position: absolute;
+    background-color: #fff;
+    min-width: 180px; 
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.25); /* Bayangan yang lebih jelas */
+    z-index: 999; /* PASTIKAN Z-INDEX SANGAT TINGGI AGAR TIDAK TERTUTUP */
+    right: 0; 
+    top: 100%; 
+    border-radius: 6px; 
+    border: 1px solid #ddd; /* Border tipis agar terlihat batasnya */
+    padding: 5px 0; 
+}
+
+.dropdown-content a {
+    color: var(--text-dark);
+    padding: 10px 15px; 
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--light-green-bg); 
+    color: var(--farmora-green); 
+}
+
+
+/* --- Category Tags (TENGAH, IKON SEJAJAR TEKS, SINGLE HOVER LINE) --- */
+.category-icon-nav {
+    display: flex;
+    /* PENTING: Menengahkan semua item kategori */
+    justify-content: center; 
+    /* Jarak antar kategori 100px */
+    gap: 100px; 
+    overflow-x: auto; 
+    padding: 20px 0 0 0; 
+    /* HILANGKAN GARIS ABU-ABU */
+    border-bottom: none; 
+    margin-bottom: 20px;
+    /* Sembunyikan scrollbar */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.category-icon-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.category-icon-link {
+    display: flex;
+    /* PENTING: Mengatur item ke samping */
+    flex-direction: row; 
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    padding-bottom: 10px; 
+    position: relative;
+    transition: none;
+    cursor: pointer;
+    flex-shrink: 0; 
+}
+
+.category-icon-link img {
+    /* Ukuran ikon 20x20px */
+    width: 20px; 
+    height: 20px;
+    /* Jarak antara ikon dan teks */
+    margin-right: 5px; 
+    margin-bottom: 0; 
+}
+
+/* Style default saat dimuat (untuk kategori Sayuran) */
+.category-icon-link.active {
+    color: var(--farmora-green); 
+}
+
+/* Garis bawah hijau untuk kategori yang aktif secara default */
+.category-icon-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0; 
+    left: 50%;
+    transform: translateX(-50%); 
+    width: 60%; 
+    height: 3px; 
+    background-color: var(--farmora-green);
+    border-radius: 2px; 
+    transition: none; 
+}
+
+/* --- LOGIKA PENTING UNTUK MENGHINDARI DOUBLE GARIS HIJAU DAN PINDAH SAAT HOVER --- */
+
+/* 1. Kategori lain saat HOVER (berubah warna) */
+.category-icon-link:hover {
+    color: var(--farmora-green);
+}
+
+/* 2. Garis Hijau muncul di item yang di-hover */
+.category-icon-link:hover::after {
+    content: "";
+    position: absolute;
+    bottom: 0; 
+    width: 60%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    height: 3px; 
+    background-color: var(--farmora-green);
+    border-radius: 2px;
+    transition: none;
+}
+
+/* 3. Menghilangkan Garis ACTIVE (default) saat kursor diarahkan ke KATEGORI LAIN */
+/* Ini adalah kunci untuk mencegah double garis */
+.category-icon-nav:hover .category-icon-link.active:not(:hover)::after {
+    content: none; 
+}
+
+/* 4. Memastikan garis active tetap ada jika kursor diarahkan ke item active itu sendiri */
+.category-icon-link.active:hover::after {
+    content: "";
+}
+/* --- Tambahan/Revisi untuk Dropdown "Urutkan" --- */
+
+/* Wrapper Dropdown Filter */
+.filter-dropdown-wrapper {
+    position: relative; /* Kunci agar dropdown-content diposisikan relatif terhadap wrapper ini */
+    height: 100%;
+    border-left: 1px solid var(--border-color); 
+}
+
+/* Tombol Filter */
+.filter-btn {
+    /* ... (Tetap sama) ... */
+    height: 100%;
+}
+
+/* Isi Dropdown yang tersembunyi */
+.dropdown-content {
+    /* PENTING: Penempatan dan tampilan */
+    position: absolute;
+    background-color: #fff;
+    min-width: 180px; /* Sedikit dilebarkan agar teks muat */
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15); /* Bayangan yang lebih lembut */
+    z-index: 20; /* Pastikan berada di atas elemen lain */
+    right: 0; /* Posisikan ke kanan tombol */
+    top: 100%; /* Mulai tepat di bawah tombol */
+    border-radius: 6px; /* Sudut membulat */
+    border: 1px solid #eee;
+    padding: 5px 0; /* Padding vertikal di dalam kotak dropdown */
+    /* display: none; -> Ini dikontrol oleh JavaScript Anda */
+}
+
+.dropdown-content a {
+    color: var(--text-dark);
+    padding: 10px 15px; /* Padding untuk setiap opsi */
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--light-green-bg); /* Background hijau muda saat hover */
+    color: var(--farmora-green); /* Teks hijau saat hover */
+}
+
+/* --- Product Cards (Styling Dasar) --- */
+.produk-container {
+    display: grid;
+    /* Mengatur agar grid selalu memiliki 3 kolom dengan lebar yang sama */
+    grid-template-columns: repeat(3, 1fr); 
+    
+    gap: 20px;
+    padding: 0 15px;
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.produk-card {
+    background-color: #FFF8E1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 10px;
+    transition: transform 0.3s;
+    
+    /* PENTING: Mengatur lebar kartu agar seragam dan proporsional */
+    width: 100%; /* Memastikan kartu memenuhi lebar kolom 1fr */
+    max-width: 380px; /* Menjaga agar kartu tidak terlalu lebar di layar besar */
+    
+    /* Gunakan justify-self: stretch jika ingin kartu memenuhi kolom sepenuhnya, 
+       tapi kita pertahankan 100% width di sini */
+}
+
+.produk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.produk-card img {
+    width: 100%;
+    /* Mengatur tinggi gambar agar proporsi vertikal terjaga */
+    height: 180px; 
+    object-fit: cover; /* Kunci agar gambar terpotong rapi tanpa merusak aspek rasio */
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+
+.produk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.produk-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.produk-icons {
+    display: flex;
+    gap: 5px;
+}
+
+.produk-icons .icon-btn {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.produk-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.diskon {
+  background-color: #e8f9e9;
+  color: #2b7a2b;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.rating {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.harga {
+  color: #1b5e20;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.harga-coret {
+  color: #888;
+  font-size: 0.8rem;
+  text-decoration: line-through;
+}
+
+.produk-footer {
+    font-size: 12px;
+    color: #9E9E9E;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 5px;
+}
+/* --- Pagination (Scroll ke Samping) --- */
+
+.pagination-container {
+    display: flex;
+    justify-content: center; /* Menengahkan kontrol pagination */
+    margin: 40px auto 50px auto; /* Jarak dari produk dan margin bawah */
+    width: 90%;
+    max-width: 1280px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Jarak antara setiap tombol/angka */
+}
+
+.page-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-family: 'Proza Libre', sans-serif; /* Menggunakan font Proza Libre dari desain Figma */
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary); /* Warna abu-abu default */
+    
+    /* Ukuran dan bentuk tombol */
+    width: 40px; 
+    height: 40px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 1px solid #E0E0E0;
+    transition: all 0.2s;
+}
+
+/* Style untuk Tombol Prev/Next (Ikon) */
+.page-link.prev,
+.page-link.next {
+    font-size: 14px;
+    color: var(--farmora-green); /* Ikon panah berwarna hijau */
+}
+
+/* Style Halaman Aktif */
+.page-link.active {
+    color: white; /* Angka aktif berwarna putih */
+    background-color: var(--farmora-green); /* Latar belakang hijau */
+    border-color: var(--farmora-green);
+}
+
+/* Style Tombol yang dinonaktifkan */
+.page-link.disabled {
+    color: #CCCCCC;
+    border-color: #F0F0F0;
+    cursor: not-allowed;
+}
+
+/* Style saat hover pada tombol yang tidak aktif */
+.page-link:not(.active):not(.disabled):hover {
+    background-color: #F0F0F0;
+    border-color: #CCCCCC;
+    color: var(--farmora-green);
+}
+
+/* Style untuk Ellipsis (...) */
+.ellipsis {
+    color: var(--text-secondary);
+    font-size: 16px;
+    padding: 0 5px;
+}

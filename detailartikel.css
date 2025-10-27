@@ -1,0 +1,541 @@
+/* --- Styling Card Utama Artikel --- */
+:root {
+    --primary-green: #38A169; /* Warna hijau utama */
+    --secondary-color: #4CAF50; /* Hijau untuk kategori/tag */
+    --text-dark: #333333;
+    --text-light: #6B7280;
+    --background-card: #ffffff;
+    --border-color: #E0E0E0;
+    --gap-cards: 20px; /* Jarak antar kartu */
+    --spacing-lg: 3rem;
+    --spacing-md: 1.5rem;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    background: linear-gradient(to bottom, #E9F5EA 0%, #FFFFFF 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+main {
+    width: 100%;
+}
+.article-detail-container {
+    /* Container untuk menahan card di tengah dan mengatur lebar max */
+    max-width: 900px; 
+    margin: 40px auto; 
+    padding: 0 20px; 
+}
+.article-stats-interaction {
+    display: flex;
+    gap: 20px; /* Jarak antara Like dan Share */
+    align-items: center;
+}
+
+.article-content-card {
+    /* **PENTING: Card utama yang membungkus semua konten** */
+    background-color: #fff8e1;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* **Padding di sekitar seluruh isi card** */
+    padding: 30px; 
+}
+
+/* --- Penyesuaian Header Artikel --- */
+
+.article-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.author-meta-container {
+    display: flex;
+    align-items: center; /* **PENTING: Agar avatar dan teks rata tengah secara vertikal** */
+    margin-bottom: 20px; 
+}
+
+.author-avatar {
+    /* **UKURAN BARU:** Ditingkatkan dari 40px menjadi 50px */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; 
+    object-fit: cover;
+    margin-right: 12px; /* Jarak antara avatar dan teks */
+}
+
+.author-info .author {
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 16px;
+    /* Pastikan teks berada di tengah jika ada ruang kosong di div .author-info */
+    line-height: 1.2; 
+}
+/* --- Gambar Artikel --- */
+.article-image {
+    margin: 20px 0;
+    /* PENTING: Gambar harus berada di dalam padding card */
+     /* Offset margin agar gambar melebar ke tepi card (tapi tetap di dalam padding) */
+    width: auto; /* Memperlebar gambar sebesar padding (30px + 30px) */
+    overflow: visible; /* Menyembunyikan sudut jika gambar tidak bulat sempurna */
+}
+
+.article-image img {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: cover;
+    /* Hapus border-radius agar gambar mengisi penuh lebar card */
+    border-radius: 12px; 
+    display: block;
+}
+
+/* --- Meta Bawah Gambar (Tanggal & Bagikan) --- */
+
+.image-bottom-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0 30px 0; 
+}
+
+.date-info {
+    font-size: 14px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+}
+/* ... (CSS untuk share-button dan date-info lainnya tetap sama) ... */
+
+/* --- Body Konten --- */
+.article-body {
+    line-height: 1.7;
+    color: var(--text-dark);
+}
+
+.article-body h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.article-body p {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+.share-button {
+    display: flex; /* Mengaktifkan Flexbox */
+    align-items: center; /* **PENTING: Menyejajarkan item secara vertikal di tengah** */
+    color: var(--primary-green);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.share-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    margin-right: 12px;
+}
+
+.share-button span {
+    font-weight: 300;
+    color: var(--text-dark);
+    font-size: 16px;
+    /* **PENTING: Hapus atau atur ulang line-height yang terlalu besar** */
+    line-height: 1; /* Atur ke 1 atau 1.2 untuk normal */
+}
+/* --- Styling Card Utama (Revisi untuk Background Card) --- */
+.post-card-container {
+    max-width: 1000px; /* Lebar card postingan */
+    margin: 40px auto 60px auto; 
+    padding: 0 20px;
+}
+
+.post-card {
+    /* Gaya Card utama */
+    background-color: #fff8e1;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 20px; 
+}
+
+/* --- Judul Besar di Atas Card --- */
+.comments-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-dark);
+    max-width: 1000px;
+    margin: 30px auto 15px auto; /* Margin untuk menempatkan di atas card */
+    padding: 0 20px;
+}
+.share-popup {
+    position: absolute;
+    /* PENTING: Atur posisi agar muncul di atas ikon 'Bagikan' */
+    bottom: calc(100% + 10px); /* 100% dari tinggi tombol + 10px jarak */
+    left: 50%;
+    transform: translateX(-50%); /* Rata tengah horizontal */
+
+    background: var(--white); /* Latar belakang putih */
+    border-radius: 12px; /* Sudut lebih melengkung */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Bayangan lebih kuat dan menyebar */
+    
+    padding: 8px 0; /* Padding vertikal, padding horizontal diserahkan ke tombol */
+    display: none; /* Default tersembunyi */
+    flex-direction: column;
+    z-index: 20; /* Pastikan di atas elemen lain */
+    min-width: 170px; /* Lebar minimum untuk pop-up */
+    
+    opacity: 0; /* Mulai dengan transparan */
+    transform: translateX(-50%) translateY(10px); /* Sedikit bergeser ke bawah */
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out; /* Animasi muncul */
+}
+
+/* Tampilan pop-up saat aktif */
+.share-popup.show-popup {
+    display: flex;
+    opacity: 1; /* Menjadi terlihat */
+    transform: translateX(-50%) translateY(0); /* Kembali ke posisi normal */
+}
+
+.share-popup button {
+    background: none; /* Hapus latar belakang tombol default */
+    border: none;
+    border-radius: 0; /* Hapus border-radius dari tombol agar sesuai desain */
+    padding: 10px 15px; /* Padding yang lebih besar untuk area klik */
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    /* Atur ikon (jika ada) di dalam tombol agar sejajar */
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Jarak antara ikon dan teks */
+}
+
+.share-popup button:hover {
+    background-color: #f0f0f0; /* Warna latar belakang lebih terang saat hover */
+}
+
+/* Opsional: Styling ikon di dalam tombol popup */
+.share-popup button img {
+    width: 18px; /* Ukuran ikon di dalam pop-up */
+    height: 18px;
+    object-fit: contain;
+    /* Ubah filter jika Anda ingin ikonnya berwarna (misal, hitam/abu-abu) */
+    filter: invert(30%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(50%); 
+}
+
+/* --- Penyesuaian Ikon di Tombol Share Artikel / Komentar --- */
+/* (Jika masih ada konflik, ini akan membantu mengoverride) */
+.stats.share-container .icon-share {
+    width: 20px; 
+    height: 20px;
+    filter: invert(30%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(50%); /* Ikon share utama abu-abu */
+}
+
+.stats.share-container .share-text {
+    color: var(--text-dark); /* Teks "Bagikan" */
+}
+
+
+/* --- Bagian Header Post (Avatar, Nama, Tanggal, Laporkan) --- */
+
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Untuk mendorong tombol Laporkan ke kanan */
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.post-header .avatar {
+    width: 50px; /* Ukuran avatar */
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+.post-meta {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    line-height: 1.3;
+}
+
+.post-meta .username {
+    font-weight: 600;
+    color: var(--text-dark); /* Menggunakan dark color untuk nama */
+    font-size: 16px;
+}
+
+.post-meta .date {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.report-link {
+    font-size: 14px;
+    color: var(--primary-green);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.icon-report {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    filter: invert(40%) sepia(30%) saturate(1000%) hue-rotate(90deg) brightness(80%); /* Warna ikon hijau */
+}
+
+
+/* --- Bagian Body dan Teks Komentar (KUNCI PERUBAHAN) --- */
+
+.post-body {
+    padding-bottom: 15px;
+}
+
+.post-body .post-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.post-body p {
+    /* **Background Hijau Muda untuk Teks Komentar/Postingan** */
+    background-color: #F0FFE8;
+    color: var(--text-dark);
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+
+/* --- Bagian Footer (Stats) --- */
+
+.post-footer {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Jarak antar stats */
+    padding-top: 10px;
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* Jarak antar ikon dan angka/teks */
+    cursor: pointer;
+    position: relative;
+    font-size: 14px; /* Ukuran teks */
+    color: var(--text-light);
+}
+
+.icon-like {
+    width: 18px;
+    height: 18px;
+    margin-right: 5px;
+    /* Ubah warna ikon menjadi abu-abu terang */
+    filter: grayscale(100%); 
+}
+.like-container.liked img {
+    transform: scale(1.1);
+    filter: invert(40%) sepia(30%) saturate(1000%) hue-rotate(90deg) brightness(80%); /* Hijau */
+}
+.stats.share-container img, .stats.comment-container img {
+     /* Jika Anda menggunakan ikon share/comment yang berbeda */
+    filter: grayscale(100%); 
+}
+.stats .icon-like, .icon-like {
+    width: 20px; /* Diperkecil menjadi 20px agar proporsional */
+    height: 20px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    /* Hilangkan filter grayscale di ikon Like lama Anda */
+    filter: none;
+}
+.stats .icon-share {
+    width: 20px; /* Ukuran sama */
+    height: 20px;
+    object-fit: contain;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    gap: 5px;
+    /* PENTING: Lebar pagination harus sama dengan post-card-container */
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+.page-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    text-decoration: none;
+    color: var(--text-light); 
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.page-link:hover {
+    background-color: #E8F5E9; 
+    color: var(--primary-green);
+}
+
+.page-link.active {
+    background-color: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+/* --- Bagian Info Lain untuk Anda --- */
+.related-articles-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.related-articles-section .card .kategori {
+    display: inline-block;
+    background-color: var(--secondary-color); /* Warna hijau */
+    color: var(--white); /* Teks putih */
+    font-size: 10px; /* Dibuat lebih kecil */
+    padding: 2px 6px; 
+    border-radius: 4px;
+    margin: 0 10px 5px 10px; /* Padding disesuaikan agar rapi di card 5-view */
+    font-weight: 500;
+}
+.related-articles-section .card .tanggal {
+    font-size: 10px; /* Dikecilkan dari 11px */
+    color: var(--text-light);
+    padding: 0 10px; /* Padding disesuaikan */
+    margin-bottom: 5px; /* Jarak disesuaikan */
+}
+
+.info-lain-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    padding-left: 10px; 
+}
+
+/* Card Container */
+.related-card-container {
+    display: flex;
+    gap: var(--gap-cards); /* Jarak 20px antar kartu */
+    padding: 10px 0;
+    /* Pastikan tidak ada overflow scroll, karena semua 5 kartu terlihat */
+    overflow-x: hidden; 
+}
+
+/* Kartu Artikel di Bagian Info Lain (TARGET 5 KARTU) */
+.related-card-container .card {
+    /* **Perhitungan TEPAT 5 kartu + GAP (100% - 4*20px) / 5** */
+    flex-basis: calc((100% - (4 * var(--gap-cards))) / 5); 
+    flex-shrink: 0; 
+    
+    /* Gunakan styling card dasar */
+    background-color: #fff8e1;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+    
+    /* Memastikan card "memanjang ke bawah" dengan konten yang padat */
+}
+
+/* Perbaikan Gambar Card */
+.related-card-container .card img {
+    width: 100%;
+    /* Gambar dibuat lebih pendek agar card memanjang proporsional */
+    height: 100px; 
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+    display: block;
+}
+
+/* Perbaikan Text Title Card */
+.related-card-container .card h3 {
+    font-size: 14px; /* Dikecilkan agar muat */
+    font-weight: 600;
+    padding: 8px 10px 4px;
+    line-height: 1.3;
+}
+.related-card-container .card .info {
+    display: flex;
+    align-items: center; /* Pastikan semua item di info sejajar vertikal */
+    padding: 0 10px 5px 10px; 
+    gap: 10px;
+}
+
+.related-card-container .card .info div {
+    /* **PENTING:** Gunakan display: flex dan align-items: center */
+    display: flex; 
+    align-items: center; 
+    
+    font-size: 10px; 
+    color: var(--text-light);
+    gap: 3px; /* Jarak antara ikon dan angka */
+}
+.related-card-container .card .info img {
+    width: 12px; 
+    height: 12px;
+    object-fit: contain;
+    /* Margin sudah diatasi oleh 'gap' di parent, tapi biarkan ini jika dibutuhkan */
+    margin-right: 0; 
+    /* Hilangkan filter warna jika ikon asli sudah berwarna */
+    filter: invert(50%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(50%);
+}
+.related-card-container .card {
+    /* **PENTING: Tambahkan Transisi untuk animasi yang halus** */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    cursor: pointer; 
+    
+    /* ... kode styling 5-view lainnya ... */
+}
+
+/* Efek HOVER: Mengangkat dan Memberi Bayangan yang Lebih Kuat */
+.related-card-container .card:hover {
+    /* Mengangkat card sedikit ke atas (efek 3D) */
+    transform: translateY(-3px); /* Efek angkat lebih kecil karena kartu lebih kecil */
+    
+    /* Bayangan lebih kuat untuk menekankan efek terangkat */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); 
+}

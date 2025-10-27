@@ -1,0 +1,897 @@
+/* ==================== GLOBAL & RESET ==================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: 'Proza Libre', sans-serif;
+  background: linear-gradient(#E8F5E9, #FFFFFF);
+  color: #333333;
+}
+
+/* Root variable untuk warna dan spacing */
+:root {
+  --primary-green: #3A653C;
+  --hover-green: #58995B;
+  --light-green: #E8F5E9;
+  --text-color: #333333;
+  --white: #FFFFFF;
+  --border-color: #E5E7EB;
+}
+
+/* General container */
+.product-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+
+/* ==================== PRODUK DETAIL ==================== */
+.product-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start; /* ⬅️ Tambahan penting biar sejajar ke atas */
+  gap: 40px;
+  background: #FFF8E1;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  padding: 30px;
+  margin: 50px 32px;
+   position: relative;
+}
+
+.report-product {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-weight: 600;
+  color: #1f4d2f;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.report-product img {
+  width: 16px;
+  height: 16px;
+}
+
+.report-product:hover {
+  opacity: 0.8;
+}
+
+
+.product-image img {
+  width: 350px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+
+.product-info h2 {
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--primary-green);
+  margin-top: 0; /* ⬅️ Biar nempel ke atas sejajar gambar */
+}
+
+
+/* ==================== META PRODUK ==================== */
+.product-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+
+.product-meta .rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid #7cb77b;
+  background-color: #f8fff7;
+  color: #2b5b2c;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 14px;
+}
+
+.product-meta .rating img {
+  width: 15px;
+  height: 15px;
+}
+
+.product-meta .discount {
+  background-color: #5f8c5f;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+.product-meta .sold {
+  color: #5f8c5f;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.product-meta .divider {
+  width: 2px;
+  height: 18px;
+  background-color: #8ab98a;
+  border-radius: 2px;
+}
+
+.product-meta .organic {
+  color: #2b5b2c;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.price {
+  color: var(--primary-green);
+  background-color: #F4FBF4;
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+
+/* ==================== QUANTITY ==================== */
+.quantity {
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.qty-control button {
+  background: var(--primary-green);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.3s;
+}
+
+.qty-control button:hover {
+  background: var(--hover-green);
+}
+
+.qty-control input {
+  width: 45px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 5px;
+}
+
+/* ==================== TOTAL & BUTTONS ==================== */
+.total {
+  font-size: 1rem;
+  margin-top: 8px;
+  font-weight: 700;
+  color: #1f4e1f;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-cart,
+.btn-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  background-color: var(--primary-green);
+}
+
+.btn-cart:hover,
+.btn-buy:hover {
+  background-color: var(--hover-green);
+}
+
+.product-card {
+  display: flex;
+  background: #fff;
+  width: 90%;
+  max-width: 1000px;
+  margin: 60px auto;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  padding: 25px;
+  gap: 30px;
+}
+
+/* LEFT SIDE */
+.left {
+  flex: 1;
+  text-align: center;
+}
+
+.main-img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.thumbs img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.thumbs img:hover {
+  transform: scale(1.05);
+}
+
+/* RIGHT SIDE */
+.right {
+  flex: 1.2;
+}
+
+h2 {
+  color: #1f4d2f;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.price {
+  background-color: #eaf7e8;
+  color: #1f4d2f;
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-top: 10px;
+}
+
+.stok, .pengiriman {
+  font-size: 15px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* JUMLAH */
+.jumlah label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.counter button {
+  background-color: #3a653c;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.counter input {
+  width: 35px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 5px;
+}
+
+.product-detail .counter input {
+  width: 35px !important;  /* 🔹 pakai !important biar override style lama */
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+/* TOTAL */
+.total {
+  margin-top: 14px;
+  font-weight: 700;
+  color: #1f4d2f;
+  font-size: 1.1rem;
+}
+
+.total strong {
+  margin-left: 5px;
+}
+
+/* ==================== BUTTONS ==================== */
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+body {
+font-family: 'Proza Libre', sans-serif;
+background-color: #FFF9E5;
+margin: 0;
+padding: 0;
+}
+
+/* ==================== CARD PEMBAYARAN PRODUK ==================== */
+.pembayaran-produk {
+  max-width: 1100px;
+  background: #FFF8E1;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 30px 40px;
+  margin-left: 32px;
+  margin-right: 32px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.pembayaran-produk h2 {
+  color: #265E30;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 35px;
+}
+
+/* ==================== FORM GROUP ==================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #2C5530;
+}
+
+/* ==================== INPUT DENGAN ICON ==================== */
+.input-icon {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #7CB77B;
+  border-radius: 6px;
+  background-color: #f8fff7;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+/* efek hover / fokus hanya ubah 1 garis saja */
+.input-icon:hover,
+.input-icon:focus-within {
+  border-color: #4b8b3b;
+}
+
+
+.input-icon img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.9;
+}
+
+
+.input-icon input {
+  border: none;           /* hapus garis input */
+  outline: none;          /* hapus outline dalam */
+  background: transparent;
+  flex: 1;
+  font-size: 0.95rem;
+  color: #2b5b2c;
+  box-shadow: none !important;       /* pastikan tidak ada bayangan garis */
+}
+
+/* Saat fokus, tetap pakai border luar aja */
+.input-icon:focus-within {
+  border-color: #4b8b3b;
+  box-shadow: none;
+}
+
+
+/* ==================== ALAMAT ==================== */
+.alamat-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.btn-ubah {
+  background-color: #3A653C;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn-ubah:hover {
+  background-color: #58995b;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== CARD PEMBAYARAN ==================== */
+.card-pembayaran {
+  position: relative;
+  background-color: #fff8e1;
+  border-radius: 16px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  padding: 40px 35px;
+  margin-left: 32px;
+  max-width: 720px;
+  overflow: visible;
+}
+
+
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.form-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-item h4 {
+  margin: 0 0 10px 0;
+  color: #2b5b2c;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #2e5930;
+  background-color: #3a653c;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  appearance: none;
+  background-image: url("assets/dropdown.svg");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+input[type="text"] {
+  background-color: #fff8e1;
+  color: #3a653c;
+  border-color: #3a653c;
+}
+
+input::placeholder {
+  color: #a5a58d;
+}
+
+/* Tombol hijau solid */
+.btn-solid {
+  background-color: #3a653c;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: background 0.3s;
+}
+.btn-solid:hover {
+  background-color: #4b7a4d;
+}
+
+/* Tombol outline */
+.btn-outline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: #2b5b2c;
+  font-weight: 600;
+  border: 2px solid #2b5b2c;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline.active {
+  background-color: #fff8e1;
+  color: #2b5b2c;
+  border: 2px solid #3a653c;
+}
+
+.btn-outline img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==================== GAMBAR PETANI ==================== */
+.img-petani {
+  position: absolute;
+  right: -450px;   /* keluar dari sisi kanan card */
+  bottom: 50px;
+  width: 450px;
+  height: auto;
+  z-index: 2;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1000px) {
+  .img-petani {
+    position: static;
+    width: 250px;
+    display: block;
+    margin: 20px auto 0;
+  }
+
+  .card-pembayaran {
+    text-align: center;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-utama {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+/* ==================== CARD DETAIL PESANAN ==================== */
+.card-detail-pesanan {
+  background-color: #fff8e1;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 28px 30px;
+  margin: 32px 32px;
+  max-width: 1150px;
+  margin-bottom: 70px;
+
+}
+
+/* Header: Judul dan tombol di kanan */
+.header-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.header-detail h3 {
+  color: #2b5b2c;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Tombol kanan */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-hijau, .btn-merah {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.btn-hijau {
+  background-color: #3a653c;
+  color: #fff;
+}
+
+.btn-hijau:hover {
+  background-color: #4e8752;
+}
+
+.btn-merah {
+  background-color: #3a653c;
+  color: #fff;
+}
+
+.btn-merah img {
+  filter: brightness(0) invert(1);
+}
+
+.btn-merah:hover {
+  background-color: #a93333;
+}
+
+.btn-hijau img, .btn-merah img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Isi detail */
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 0.95rem;
+  color: #2b5b2c;
+}
+
+.detail-item .label {
+  color: #7d7d7d;
+}
+
+.total-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1.5px solid #b5d6b3;
+  padding-top: 12px;
+  margin-top: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f4d2f;
+}
+
+
+/* Hapus border & outline dari input di dalam input-icon */
+.input-icon input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Pastikan hanya div luar yang punya border */
+.input-icon {
+  border: 1.5px solid #7CB77B;
+  border-radius: 6px;
+  background-color: #f8fff7;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hapus aturan global yang memberi border tambahan */
+.info-grid input[type="text"],
+.voucher-box input[type="text"],
+.metode-box select,
+.jasa-box select {
+  border: 1.5px solid #7CB77B;
+}
+
+.input-icon input[type="text"] {
+  border: none !important;
+}
+
+/* ==================== RAPIHKAN CARD PEMBAYARAN ==================== */
+.card-pembayaran .row {
+  display: flex;
+  align-items: center; /* ⬅️ pastikan sejajar vertikal */
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* form-item (kiri) dan tombol (kanan) konsisten ukuran */
+.card-pembayaran .form-item {
+  flex: 1; /* kiri fleksibel penuh */
+}
+
+.card-pembayaran .row select,
+.card-pembayaran .row input[type="text"],
+.card-pembayaran .row button {
+  height: 48px;               /* 🔹 tinggi seragam */
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+/* Biar select & input full lebar kolom kiri */
+.card-pembayaran .row select,
+.card-pembayaran .row input[type="text"] {
+  width: 100%;
+}
+
+/* Tombol kanan: lebar tetap dan sejajar */
+.card-pembayaran .row button {
+  flex: 0 0 200px;             /* 🔹 lebar seragam (ubah sesuai kebutuhan) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 0;               /* pastikan gak turun */
+}
+
+/* Outline dan solid button rapi */
+.card-pembayaran .btn-outline,
+.card-pembayaran .btn-solid {
+  padding: 0;
+  height: 48px;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: -30px;
+} 
+
+/* Gambar di dalam tombol tetap sejajar */
+.card-pembayaran .btn-outline img,
+.card-pembayaran .btn-solid img {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.detail-pesanan {
+  background-color: #fff8e1;
+  border-radius: 12px;
+  padding: 25px 35px;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.detail-pesanan h3 {
+  color: #1f4d2f;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 5px 0;
+  font-size: 0.95rem;
+  gap: 80px; /* jarak antar kolom (label dan harga) */
+}
+
+.detail-item span:first-child {
+  flex-basis: 180px; /* lebar kolom label agar rata */
+  color: #4e6e4d;
+}
+
+.detail-item span:last-child {
+  color: #1f4d2f;
+  font-weight: 600;
+}
+
+.total-item {
+  display: flex;
+  justify-content: flex-start; /* sejajar kiri */
+  align-items: center;
+  border-top: 1px solid #b5d6b3;
+  padding-top: 10px;
+  margin-top: 10px;
+  gap: 20px; /* lebih rapat */
+}
+
+.total-item .label {
+  flex-basis: auto; /* biar label tidak memaksa lebar */
+  margin-right: 185px; /* sedikit jarak aja */
+  font-weight: 700;
+  color: #1f4d2f;
+}
+
+.total-item .value {
+  font-weight: 800;
+  color: #1f4d2f;
+}
+
+
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn-hijau {
+  background-color: #3a653c;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-hijau:hover {
+  background-color: #4b7b4d;
+}
+
+.btn-merah {
+  background-color: #a93333;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-merah:hover {
+  background-color: #c04b4b;
+}
+
